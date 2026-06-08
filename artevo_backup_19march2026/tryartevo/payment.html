@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | ARTeVO</title>
+    <link rel="stylesheet" href="/tryartevo/assets/css/foothead.css">
+    <link rel="stylesheet" href="/tryartevo/assets/css/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8d6e63;
+            --dark: #3e2723;
+            --light: #f8f4f0;
+            --border: #e0d6c6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f4f0;
+            color: #3e2723;
+            margin-top: 120px;
+        }
+
+        /* ── PAYMENT WRAPPER ── */
+        .payment-wrapper {
+            max-width: 480px;
+            margin: 40px auto 60px;
+            padding: 0 16px;
+        }
+
+        /* ── ORDER SUMMARY BAR ── */
+        .order-bar {
+            background: var(--dark);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .order-bar .brand {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .order-bar .amount {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffcc80;
+        }
+
+        .order-bar .secure {
+            font-size: 12px;
+            color: #a1887f;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ── PAYMENT CARD ── */
+        .payment-card {
+            background: white;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 24px rgba(62, 39, 35, 0.1);
+            overflow: hidden;
+        }
+
+        /* ── PAYMENT TABS ── */
+        .payment-tabs {
+            display: flex;
+            border-bottom: 2px solid #f0e8e0;
+        }
+
+        .payment-tab {
+            flex: 1;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #888;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+
+        .payment-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: #fdf8f5;
+        }
+
+        .payment-tab:hover {
+            background: #fdf8f5;
+        }
+
+        /* ── TAB CONTENT ── */
+        .tab-content {
+            display: none;
+            padding: 24px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ── FORM ELEMENTS ── */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #888;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            color: #3e2723;
+            transition: border-color 0.2s;
+            background: #fdfcfb;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+            background: white;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* ── CARD NUMBER ── */
+        .card-number-wrap {
+            position: relative;
+        }
+
+        .card-number-wrap input {
+            padding-right: 80px;
+            letter-spacing: 2px;
+            font-size: 16px;
+        }
+
+        .card-icons {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 4px;
+        }
+
+        .card-icons img {
+            height: 24px;
+            opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+
+        .card-icons img.active {
+            opacity: 1;
+        }
+
+        /* ── UPI ── */
+        .upi-input-wrap {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .upi-input-wrap .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .verify-btn {
+            height: 48px;
+            padding: 0 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .verify-btn:hover {
+            background: var(--dark);
+        }
+
+        .upi-verified {
+            display: none;
+            color: #4caf50;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 8px;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ── COD ── */
+        .cod-info {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .cod-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .cod-info h3 {
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .cod-info p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .cod-amount {
+            display: inline-block;
+            background: #f9f6f3;
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            padding: 12px 24px;
+            margin: 16px 0;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* ── PAY BUTTON ── */
+        .pay-section {
+            padding: 0 24px 24px;
+        }
+
+        .pay-btn {
+            width: 100%;
+            height: 56px;
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pay-btn:hover:not(:disabled) {
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .pay-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ── SECURITY BADGES ── */
+        .security-badges {
+            padding: 16px 24px;
+            background: #fdf8f5;
+            border-top: 1px solid #f0e8e0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .badge-item i {
+            color: var(--primary);
+        }
+
+        /* ── ERROR BOX ── */
+        .pay-error {
+            display: none;
+            background: #fff0f0;
+            border: 1px solid #ffcdd2;
+            color: #c62828;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 0 24px 16px;
+            font-size: 13px;
+        }
+
+        /* ── PROCESSING OVERLAY ── */
+        .processing-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(62, 39, 35, 0.7);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .processing-overlay.show {
+            display: flex;
+        }
+
+        .processing-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #ffcc80;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .processing-overlay h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .processing-overlay p {
+            color: #d7ccc8;
+            font-size: 14px;
+        }
+
+        /* ── BACK LINK ── */
+        .back-link {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .back-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===================== HEADER START ===================== -->
+    <header class="header">
+
+        <div class="top-nav">
+
+            <!-- LOGO -->
+            <a href="./index.html" style="text-decoration:none;">
+        <div class="logo">ARTeVO</div>
+      </a>
+
+            <!-- DESKTOP SEARCH -->
+      <div class="search-box desktop-search">
+        <input type="text" placeholder="Search for products...">
+        <button onclick="searchProduct()">Search</button>
+      </div>
+
+            <!-- MOBILE SEARCH -->
+            <div class="mobile-search-wrap">
+                <button class="mobile-search-icon" id="mobileSearchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="mobile-search-box" id="mobileSearchBox">
+                    <input type="text" placeholder="Search products..." id="mobileSearchInput">
+                    <button class="mobile-search-close" id="mobileSearchClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT ICONS -->
+            <div class="icons">
+
+                <!-- LOGIN DROPDOWN -->
+                <div class="login-dropdown-wrap" id="loginDropdownWrap">
+                    <button class="login-trigger" id="loginTrigger">
+                        <i class="fas fa-user"></i>
+                        <span class="login-label">Login</span>
+                        
+                    </button>
+
+                    <!-- DROPDOWN CARD — content replaced by cart.js when logged in -->
+                    <div class="login-dropdown-card" id="loginDropdownCard">
+                        <p class="dropdown-heading">Welcome to ARTeVO</p>
+                        <a href="./login.html" class="dropdown-row">
+                            <div class="dropdown-icon-wrap customer-icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="dropdown-text">
+                                <span class="dropdown-title">Customer Login</span>
+                                <span class="dropdown-sub">Shop and explore</span>
+                            </div>
+                            
+                        </a>
+                        <a href="./sellerlogin.html" class="dropdown-row">
+                            <div class="dropdown-icon-wrap artisan-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <div class="dropdown-text">
+                                <span class="dropdown-title">Artisan Login</span>
+                                <span class="dropdown-sub">Sell your crafts</span>
+                            </div>
+                            
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="./signup.html" class="dropdown-signup-btn">Create Account</a>
+                    </div>
+                </div>
+
+                <div class="icons-divider"></div>
+
+                <!-- WISHLIST -->
+                <a href="#" id="wishlistBtn" class="icon-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="icon-badge" id="wishlistCount" style="display:none;">0</span>
+                </a>
+
+                <!-- CART -->
+                <div class="cart-icon icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="icon-badge" id="cartCount">0</span>
+                </div>
+
+                <!-- HAMBURGER (mobile only) -->
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- DESKTOP NAV MENU -->
+        <nav class="menu desktop-menu">
+            <a href="./index.html">Home</a>
+            <div class="mega-wrap">
+                <a href="./categories/Ceramic_ClayArts/all.html" class="mega-trigger">Categories</a>
+                <div class="mega-dropdown">
+                    <div class="mega-inner">
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">TEXTILES & FIBER ARTS</div>
+                            <a href="./categories/Ceramic_ClayArts/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/Ceramic_ClayArts/product1.html" class="mega-link">Handmade Crochet
+                                Cardign</a>
+                            <a href="./categories/Ceramic_ClayArts/product2.html" class="mega-link">Handmade Crochet
+                                Heart Tote Bag</a>
+                            <a href="./categories/Ceramic_ClayArts/product3.html" class="mega-link">Handmade Crochet
+                                Floarl Scarf</a>
+                            <a href="./categories/Ceramic_ClayArts/product4.html" class="mega-link">Classic Cable Knit
+                                Sweater</a>
+                            <a href="./categories/Ceramic_ClayArts/product5.html" class="mega-link">V-Neck Cable Knit
+                                Sweater</a>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">CONTEMPORARY DECORATIVE ARTS</div>
+                            <a href="./categories/CotemporaryDecorativeArts/all.html" class="mega-link view-all">View
+                                All</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product6.html" class="mega-link">Wax Work
+                                Angel Sculpture</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product7.html" class="mega-link">Rose Bliss
+                                Bouquet Candle</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product8.html" class="mega-link">ELegant
+                                Scuplted Wax Candle</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product9.html" class="mega-link">Divine
+                                Radha Krsihna Resin Frame</a>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">DECORATIVE ARTWORKS</div>
+                            <a href="./categories/DecorativeArtworks/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/DecorativeArtworks/product10.html" class="mega-link">Madhubani
+                                Paintings</a>
+                            <a href="./categories/DecorativeArtworks/product11.html" class="mega-link">Warli Art</a>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">CERAMIC & CLAY ARTS</div>
+                            <a href="./categories/Textiles_FiberArts/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/Textiles_FiberArts/product12.html" class="mega-link">Blue Ceramic
+                                Pottery</a>
+                            <a href="./categories/Textiles_FiberArts/product13.html" class="mega-link">Pottery Work</a>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">WOOD & BAMBOO CRAFTMANSHIP</div>
+                            <a href="./categories/Wood_BambooCraftmanship/all.html" class="mega-link view-all">View
+                                All</a>
+                            <a href="./categories/Wood_BambooCraftmanship/product14.html" class="mega-link">Hand-Craved
+                                Wooden Decorative Sculpture</a>
+                            <a href="./categories/Wood_BambooCraftmanship/product15.html" class="mega-link">and-Craved
+                                Wooden Ganesha Sculpture</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <a href="./artisans.html">Artisans</a>
+            <a href="./about.html">About</a>
+            <a href="./contact.html">Contact</a>
+            <a href="./seller.html">Become a Seller</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Bag</h3>
+            <span class="close-cart">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="total">Total: ₹<span id="cartTotal">0</span></div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Processing Overlay -->
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="processing-spinner"></div>
+        <h3>Processing Payment...</h3>
+        <p>Please do not close this window</p>
+    </div>
+
+    <!-- ===== PAYMENT PAGE ===== -->
+    <div class="payment-wrapper">
+
+        <!-- Order Summary Bar -->
+        <div class="order-bar">
+            <div>
+                <div class="brand">ARTeVO</div>
+                <div class="secure"><i class="fas fa-lock"></i> Secure Payment</div>
+            </div>
+            <div>
+                <div style="font-size:12px;color:#a1887f;text-align:right;">You are paying</div>
+                <div class="amount">₹<span id="payAmount">0</span></div>
+            </div>
+        </div>
+
+        <!-- Payment Card -->
+        <div class="payment-card">
+
+            <!-- Tabs -->
+            <div class="payment-tabs">
+                <button class="payment-tab active" data-tab="card">
+                    <i class="fas fa-credit-card"></i> Card
+                </button>
+                <button class="payment-tab" data-tab="upi">
+                    <i class="fas fa-mobile-alt"></i> UPI
+                </button>
+                <button class="payment-tab" data-tab="cod">
+                    <i class="fas fa-home"></i> COD
+                </button>
+            </div>
+
+            <!-- Card Tab -->
+            <div class="tab-content active" id="tab-card">
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <div class="card-number-wrap">
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19"
+                            autocomplete="cc-number">
+                        <div class="card-icons">
+                            <img id="visaIcon" src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png"
+                                alt="Visa">
+                            <img id="mcIcon"
+                                src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MC">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry (MM/YY)</label>
+                        <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="password" id="cardCvv" placeholder="•••" maxlength="4" autocomplete="cc-csc">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="cardName" placeholder="Name on card" autocomplete="cc-name">
+                </div>
+            </div>
+
+            <!-- UPI Tab -->
+            <div class="tab-content" id="tab-upi">
+                <div class="form-group">
+                    <label>UPI ID</label>
+                    <div class="upi-input-wrap">
+                        <div class="form-group">
+                            <input type="text" id="upiId" placeholder="yourname@upi">
+                        </div>
+                        <button class="verify-btn" id="verifyUpiBtn">Verify</button>
+                    </div>
+                    <div class="upi-verified" id="upiVerified">
+                        <i class="fas fa-check-circle"></i> UPI ID Verified
+                    </div>
+                </div>
+                <div style="background:#f9f6f3;border-radius:8px;padding:16px;margin-top:8px;">
+                    <p style="font-size:13px;color:#666;margin-bottom:8px;"><strong>Supported UPI apps:</strong></p>
+                    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+                        <span style="font-size:13px;color:#888;">📱 Google Pay</span>
+                        <span style="font-size:13px;color:#888;">📱 PhonePe</span>
+                        <span style="font-size:13px;color:#888;">📱 Paytm</span>
+                        <span style="font-size:13px;color:#888;">📱 BHIM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COD Tab -->
+            <div class="tab-content" id="tab-cod">
+                <div class="cod-info">
+                    <div class="cod-icon">🏠</div>
+                    <h3>Cash on Delivery</h3>
+                    <div class="cod-amount">₹<span id="codAmount">0</span></div>
+                    <p>Pay <strong>₹<span id="codAmount2">0</span></strong> in cash when your order arrives at your
+                        doorstep.</p>
+                    <p style="margin-top:12px;font-size:13px;">📦 Expected delivery: 3-5 business days</p>
+                    <p style="margin-top:8px;font-size:12px;color:#aaa;">Note: Please keep exact change ready for a
+                        smooth delivery experience.</p>
+                </div>
+            </div>
+
+            <!-- Error -->
+            <div class="pay-error" id="payError"></div>
+
+            <!-- Pay Button -->
+            <div class="pay-section">
+                <button class="pay-btn" id="payBtn">
+                    <i class="fas fa-lock"></i>
+                    <span id="payBtnText">Pay ₹0 Securely</span>
+                </button>
+            </div>
+
+            <!-- Security Badges -->
+            <div class="security-badges">
+                <div class="badge-item"><i class="fas fa-lock"></i> 256-bit SSL</div>
+                <div class="badge-item"><i class="fas fa-shield-alt"></i> Secure & Encrypted</div>
+                <div class="badge-item"><i class="fas fa-user-shield"></i> Data Protected</div>
+            </div>
+
+        </div>
+
+        <!-- Back Link -->
+        <div class="back-link">
+            <a href="/tryartevo/checkout.html">← Back to checkout</a>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>ARTeVO</h2>
+                <p>From Tradition to Transformation</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="./index.html">Home</a>
+                <a href="./about.html">About Us</a>
+                <a href="./shop.html">Shop</a>
+                <a href="./artisan.html">Artisans</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+            <div class="footer-links">
+                <h3>HELP</h3>
+                <a href="./payment.html">Payment</a>
+                <a href="./shipping.html">Shipping Policy</a>
+                <a href="./returnscancellation.html">Returns & Cancellation</a>
+                <a href="./privacypolicy.html">Privacy Policy</a>
+                <a href="./termscondiotions.html">Terms & Conditions</a>
+            </div>
+            <div class="footer-social">
+                <h3>Connect With Us</h3>
+                <a href="https://www.instagram.com/_artevo_25?igsh=MTljNDd3cjE0aDZ1aA==">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">YouTube</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-newsletter">
+            <h3>Subscribe to our Newsletter</h3>
+            <div class="newsletter-box">
+                <input type="email" placeholder="Enter Email Address" />
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>📧 artevo.startup@gmail.com</p>
+            <p>📍 Maharashtra, India</p>
+            <p class="copyright">© 2025 ARTeVO. All Rights Reserved. | Terms & Conditions | Privacy Policy | Return
+                Policy
+            </p>
+            <p>VM</p>
+        </div>
+    </footer>
+
+    <script src="/tryartevo/assets/js/cart.js"></script>
+    <script src="/tryartevo/assets/js/payment.js"></script>
+    <script src="./assets/js/search.js"></script>
+
+</body>
+
+</html>

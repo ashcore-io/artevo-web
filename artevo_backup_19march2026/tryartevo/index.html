@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtisanCrafts | Handmade with Love</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/cart.css" />
+  <link rel="stylesheet" href="./assets/css/foothead.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- ===================== HEADER START ===================== -->
+  <header class="header">
+
+    <div class="top-nav">
+
+      <!-- LOGO -->
+      <a href="./index.html" style="text-decoration:none;">
+        <div class="logo">ARTeVO</div>
+      </a>
+      <!-- DESKTOP SEARCH -->
+      <div class="search-box desktop-search">
+        <input type="text" placeholder="Search for products...">
+        <button onclick="searchProduct()">Search</button>
+      </div>
+
+      <!-- MOBILE SEARCH -->
+      <div class="mobile-search-wrap">
+        <button class="mobile-search-icon" id="mobileSearchBtn">
+          <i class="fas fa-search"></i>
+        </button>
+        <div class="mobile-search-box" id="mobileSearchBox">
+          <input type="text" placeholder="Search products..." id="mobileSearchInput">
+          <button class="mobile-search-close" id="mobileSearchClose">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT ICONS -->
+      <div class="icons">
+
+        <!-- LOGIN DROPDOWN -->
+        <div class="login-dropdown-wrap" id="loginDropdownWrap">
+          <button class="login-trigger" id="loginTrigger">
+            <i class="fas fa-user"></i>
+            <span class="login-label">Login</span>
+
+          </button>
+
+          <!-- DROPDOWN CARD — content replaced by cart.js when logged in -->
+          <div class="login-dropdown-card" id="loginDropdownCard">
+            <p class="dropdown-heading">Welcome to ARTeVO</p>
+            <a href="./login.html" class="dropdown-row">
+              <div class="dropdown-icon-wrap customer-icon">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <div class="dropdown-text">
+                <span class="dropdown-title">Customer Login</span>
+                <span class="dropdown-sub">Shop and explore</span>
+              </div>
+            </a>
+            <a href="./sellerlogin.html" class="dropdown-row">
+              <div class="dropdown-icon-wrap artisan-icon">
+                <i class="fas fa-paint-brush"></i>
+              </div>
+              <div class="dropdown-text">
+                <span class="dropdown-title">Artisan Login</span>
+                <span class="dropdown-sub">Sell your crafts</span>
+              </div>
+
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="./signup.html" class="dropdown-signup-btn">Create Account</a>
+          </div>
+        </div>
+
+        <div class="icons-divider"></div>
+
+        <!-- WISHLIST -->
+        <a href="#" id="wishlistBtn" class="icon-btn">
+          <i class="fas fa-heart"></i>
+          <span class="icon-badge" id="wishlistCount" style="display:none;">0</span>
+        </a>
+
+        <!-- CART -->
+        <div class="cart-icon icon-btn" id="cartBtn">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="icon-badge" id="cartCount">0</span>
+        </div>
+
+        <!-- HAMBURGER (mobile only) -->
+        <button class="hamburger-btn" id="hamburgerBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- DESKTOP NAV MENU -->
+    <nav class="menu desktop-menu">
+      <a href="./index.html">Home</a>
+      <div class="mega-wrap">
+        <a href="./categories/Ceramic_ClayArts/all.html" class="mega-trigger">Categories</a>
+        <div class="mega-dropdown">
+          <div class="mega-inner">
+
+            <div class="mega-col">
+              <div class="mega-col-title">TEXTILES & FIBER ARTS</div>
+              <a href="./categories/Ceramic_ClayArts/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/Ceramic_ClayArts/product1.html" class="mega-link">Handmade Crochet Cardign</a>
+              <a href="./categories/Ceramic_ClayArts/product2.html" class="mega-link">Handmade Crochet Heart Tote
+                Bag</a>
+              <a href="./categories/Ceramic_ClayArts/product3.html" class="mega-link">Handmade Crochet Floarl Scarf</a>
+              <a href="./categories/Ceramic_ClayArts/product4.html" class="mega-link">Classic Cable Knit Sweater</a>
+              <a href="./categories/Ceramic_ClayArts/product5.html" class="mega-link">V-Neck Cable Knit Sweater</a>
+            </div>
+
+            <div class="mega-col">
+              <div class="mega-col-title">CONTEMPORARY DECORATIVE ARTS</div>
+              <a href="./categories/CotemporaryDecorativeArts/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/CotemporaryDecorativeArts/product6.html" class="mega-link">Wax Work Angel
+                Sculpture</a>
+              <a href="./categories/CotemporaryDecorativeArts/product7.html" class="mega-link">Rose Bliss Bouquet
+                Candle</a>
+              <a href="./categories/CotemporaryDecorativeArts/product8.html" class="mega-link">ELegant Scuplted Wax
+                Candle</a>
+              <a href="./categories/CotemporaryDecorativeArts/product9.html" class="mega-link">Divine Radha Krsihna
+                Resin Frame</a>
+            </div>
+
+            <div class="mega-col">
+              <div class="mega-col-title">DECORATIVE ARTWORKS</div>
+              <a href="./categories/DecorativeArtworks/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/DecorativeArtworks/product10.html" class="mega-link">Madhubani Paintings</a>
+              <a href="./categories/DecorativeArtworks/product11.html" class="mega-link">Warli Art</a>
+            </div>
+
+            <div class="mega-col">
+              <div class="mega-col-title">CERAMIC & CLAY ARTS</div>
+              <a href="./categories/Textiles_FiberArts/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/Textiles_FiberArts/product12.html" class="mega-link">Blue Ceramic Pottery</a>
+              <a href="./categories/Textiles_FiberArts/product13.html" class="mega-link">Pottery Work</a>
+            </div>
+
+            <div class="mega-col">
+              <div class="mega-col-title">WOOD & BAMBOO CRAFTMANSHIP</div>
+              <a href="./categories/Wood_BambooCraftmanship/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/Wood_BambooCraftmanship/product14.html" class="mega-link">Hand-Craved Wooden
+                Decorative Sculpture</a>
+              <a href="./categories/Wood_BambooCraftmanship/product15.html" class="mega-link">and-Craved Wooden Ganesha
+                Sculpture</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <a href="./artisans.html">Artisans</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./seller.html">Become a Seller</a>
+    </nav>
+
+  </header>
+
+  <!-- MOBILE DRAWER OVERLAY -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span class="drawer-logo">ARTeVO</span>
+      <button class="drawer-close" id="drawerClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="drawer-body">
+
+      <!-- USER INFO — shown when logged in (cart.js populates) -->
+      <div class="drawer-section" id="drawerUserSection" style="display:none;">
+        <p class="drawer-section-label">My Account</p>
+        <div class="drawer-user-box">
+          <div class="drawer-user-avatar" id="drawerUserInitials">?</div>
+          <div>
+            <div class="drawer-user-name" id="drawerUserName">My Profile</div>
+            <div class="drawer-user-sub" id="drawerUserEmail"></div>
+          </div>
+        </div>
+        <a href="/tryartevo/profile.html">
+          <i class="fas fa-user"></i> My Profile
+        </a>
+        <a href="/tryartevo/profile.html?panel=orders">
+          <i class="fas fa-box"></i> My Orders
+        </a>
+      </div>
+
+      <!-- CART + WISHLIST — always visible -->
+      <div class="drawer-section">
+        <p class="drawer-section-label">Shopping</p>
+        <a href="#" id="drawerCartBtn">
+          <i class="fas fa-shopping-cart"></i> My Cart
+          <span class="drawer-badge" id="drawerCartCount">0</span>
+        </a>
+        <a href="/tryartevo/profile.html?panel=wishlist">
+          <i class="fas fa-heart"></i> My Wishlist
+          <span class="drawer-badge" id="drawerWishlistCount">0</span>
+        </a>
+      </div>
+
+      <!-- NAVIGATION -->
+      <div class="drawer-section">
+        <p class="drawer-section-label">Navigation</p>
+        <a href="/tryartevo/index.html">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="/tryartevo/categories/Ceramic_ClayArts/all.html">
+          <i class="fas fa-th-large"></i> All Products
+        </a>
+        <a href="/tryartevo/artisans.html">
+          <i class="fas fa-users"></i> Artisan Stories
+        </a>
+        <a href="/tryartevo/about.html">
+          <i class="fas fa-info-circle"></i> About Us
+        </a>
+        <a href="/tryartevo/contact.html">
+          <i class="fas fa-map-marker-alt"></i> Contact
+        </a>
+      </div>
+
+      <!-- BUSINESS -->
+      <div class="drawer-section">
+        <p class="drawer-section-label">Business</p>
+        <!-- FIXED: Now links to artisan login -->
+        <a href="/tryartevo/sellerlogin.html">
+          <i class="fas fa-store"></i> Sell on ARTeVO
+        </a>
+      </div>
+
+      <!-- GET STARTED — shown when NOT logged in -->
+      <div class="drawer-section" id="drawerAuthSection">
+        <p class="drawer-section-label">Get Started</p>
+        <a href="/tryartevo/signup.html" class="drawer-signup">
+          <i class="fas fa-user-plus"></i> Sign Up
+        </a>
+        <a href="/tryartevo/login.html" class="drawer-login-btn">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+      </div>
+
+      <!-- LOGOUT — shown when logged in -->
+      <div class="drawer-section" id="drawerLogoutSection" style="display:none;">
+        <button class="drawer-logout-btn" id="drawerLogoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Log Out
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== HEADER END ===================== -->
+
+  <main>
+    <section id="home" class="hero">
+      <div class="background-image"></div>
+      <div class="hero-content" data-aos="fade-up">
+        <h1>Exquisite Handcrafted Treasures</h1>
+        <p>Discover unique, ethically sourced handicrafts from artisans around the world.</p>
+        <a href="./index.html" class="btn">Explore Collection</a>
+      </div>
+    </section>
+
+    <section id="categories" class="categories">
+      <h2 class="section-title" data-aos="fade-up">Shop by Category</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <a href="./categories/Ceramic_ClayArts/all.html">
+            <img src="./assets/img1/WhatsApp Image 2026-03-03 at 1.11.59 AM.jpeg" alt="">
+            <div class="product-info">
+              <h3>Textile & Fiber Arts</h3>
+            </div>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="./categories/Wood_BambooCraftmanship/all.html">
+            <img src="./assets/img/Bamboopecker-canebasket-oval-basket.jpg" alt="">
+            <div class="product-info">
+              <h3>Wood & Bamboo Craftsmanship</h3>
+            </div>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="./categories/Textiles_FiberArts/all.html">
+            <img src="./assets/img/pot.png" alt="">
+            <div class="product-info">
+              <h3>Ceramic & Clay Arts</h3>
+            </div>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="./categories/CotemporaryDecorativeArts/all.html">
+            <img src="./assets/img1/WhatsApp Image 2026-03-03 at 1.47.07 AM (2).jpeg" alt="">
+            <div class="product-info">
+              <h3>Contemporary Decorative Arts</h3>
+            </div>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="./categories/DecorativeArtworks/all.html">
+            <img src="https://images.unsplash.com/photo-1604871000636-074fa5117945?w=600&q=80" alt="">
+            <div class="product-info">
+              <h3>Decorative Artworks</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-card">
+  <div class="about-container">
+    <div class="about-image">
+      <img src="./assets/img/artevo.png" alt="Craft Illustration">
+    </div>
+    <div class="about-content">
+      <h2>Welcome to the ARTeVO family!</h2>
+      <p>
+        Born in 2026, ARTeVO is India's newest handcrafted marketplace — 
+        built with one mission: <strong>connecting skilled artisans directly 
+        with people who value authentic, handmade products.</strong>
+      </p>
+      <p>
+        We're just getting started, but our passion is real. Every product 
+        on ARTeVO carries a story — of tradition, of craft, and of the hands 
+        that made it. <strong>Join us as we grow this movement, one artisan 
+        at a time.</strong>
+      </p>
+      <a href="./artevostory.html" class="read-btn">Our Story</a>
+    </div>
+  </div>
+</section>
+
+    <section id="categories" class="categories">
+      <h2 class="section-title" data-aos="fade-up">Shop by Category</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <a href="./artisan.html">
+            <img src="./assets/img/WhatsApp Image 2026-01-30 at 8.02.22 PM.jpeg" alt="">
+            <div class="product-info">
+              <h3>Rajendr Singh</h3>
+            </div>
+          </a>
+        </div>
+        <div class="product-card">
+          <img src="./assets/img/WhatsApp Image 2026-01-30 at 7.47.42 PM (1).jpeg" alt="">
+          <div class="product-info">
+            <h3>Anjali Patil</h3>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="./assets/img/WhatsApp Image 2026-01-30 at 7.47.42 PM.jpeg" alt="">
+          <div class="product-info">
+            <h3>Sita Devi</h3>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="./assets/img/WhatsApp Image 2026-01-30 at 7.47.43 PM (1).jpeg" alt="">
+          <div class="product-info">
+            <h3>Vikram Kumar</h3>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="./assets/img/WhatsApp Image 2026-01-30 at 7.47.43 PM.jpeg" alt="">
+          <div class="product-info">
+            <h3>SuryaKumar Yadav</h3>
+          </div>
+        </div>
+
+    </section>
+
+    <section class="shop-section">
+      <div class="shop-header">
+        <h2>Shop with ARTeVO</h2>
+        <p>Because we care</p>
+      </div>
+      <div class="shop-card">
+        <div class="shop-left">
+          <div class="feature"><span class="icon">◇</span>
+            <p>We work directly with skilled local creators and ensure they receive fair value for their hard work,
+              talent, and dedication.</p>
+          </div>
+          <div class="feature"><span class="icon">◇</span>
+            <p>Each item is carefully crafted with authenticity, creativity, and attention to detail — making every
+              piece unique and special.</p>
+          </div>
+          <div class="feature"><span class="icon">◇</span>
+            <p>Our platform helps protect cultural heritage by giving traditional craftsmanship a modern marketplace.
+            </p>
+          </div>
+          <div class="feature"><span class="icon">◇</span>
+            <p>When you shop with ARTeVO, you support sustainable, ethical livelihoods and help artisan communities
+              grow.</p>
+          </div>
+          <div class="feature"><span class="icon">◇</span>
+            <p>We prioritize honesty, reliability, and meaningful impact over mass production, ensuring long-term value
+              for our customers.</p>
+          </div>
+        </div>
+        <div class="shop-right">
+          <img src="./assets/img/1770734848391.png" alt="iTokri Illustration">
+        </div>
+      </div>
+    </section>
+
+    <section id="company" class="company-section">
+      <div class="company-wrapper">
+        <div class="company-content" data-aos="fade-right">
+          <h2>Why ARTeVO</h2>
+          <p>ARTeVO exists to empower artisans by giving them visibility, support, and fair opportunities to grow. It
+            bridges the gap between skilled creators and the modern market, helping traditional craftsmanship reach a
+            wider audience. By combining creativity with innovation, ARTeVO supports artisans in building sustainable
+            livelihoods while preserving cultural art forms.</p>
+        </div>
+        <div class="company-visual" data-aos="fade-left">
+          <img src="./assets/img/WhatsApp Image 2026-01-16 at 8.30.20 PM.jpeg" alt="Artisan at work" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Shopping Bag</h3>
+        <span class="close-cart">&times;</span>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="total">Total: ₹<span id="cartTotal">0</span></div>
+        <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <h2>ARTeVO</h2>
+          <p>From Tradition to Transformation</p>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <a href="./index.html">Home</a>
+          <a href="./about.html">About Us</a>
+          <a href="./seller.html">Shop</a>
+          <a href="./artisan.html">Artisans</a>
+          <a href="./contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h3>HELP</h3>
+          <a href="./payment.html">Payment</a>
+          <a href="./shipping.html">Shipping Policy</a>
+          <a href="./returnscancellation.html">Returns & Cancellation</a>
+          <a href="./privacypolicy.html">Privacy Policy</a>
+          <a href="./termscondiotions.html">Terms & Conditions</a>
+        </div>
+        <div class="footer-social">
+          <h3>Connect With Us</h3>
+          <a href="https://www.instagram.com/_artevo_25?igsh=MTljNDd3cjE0aDZ1aA==">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">YouTube</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-newsletter">
+        <h3>Subscribe to our Newsletter</h3>
+        <div class="newsletter-box">
+          <input type="email" placeholder="Enter Email Address" />
+          <button>Subscribe</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>📧 artevo.startup@gmail.com</p>
+        <p>📍 Maharashtra, India</p>
+        <p class="copyright">© 2025 ARTeVO. All Rights Reserved. | Terms & Conditions | Privacy Policy | Return Policy
+        </p>
+        <p>VM</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/cart.js"></script>
+  <script src="./assets/js/search.js"></script>
+
+
+</body>
+
+</html>

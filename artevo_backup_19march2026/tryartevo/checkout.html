@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | ARTeVO</title>
+  <link rel="stylesheet" href="./assets/css/foothead.css">
+  <link rel="stylesheet" href="./assets/css/checkout.css">
+  <link rel="stylesheet" href="./assets/css/cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER START ===== -->
+  <header class="header">
+    <div class="top-nav">
+
+      <a href="./index.html" style="text-decoration:none;">
+        <div class="logo">ARTeVO</div>
+      </a>
+
+      <!-- DESKTOP SEARCH -->
+      <div class="search-box desktop-search">
+        <input type="text" placeholder="Search for products...">
+        <button onclick="searchProduct()">Search</button>
+      </div>
+
+      <div class="mobile-search-wrap">
+        <button class="mobile-search-icon" id="mobileSearchBtn">
+          <i class="fas fa-search"></i>
+        </button>
+        <div class="mobile-search-box" id="mobileSearchBox">
+          <input type="text" placeholder="Search products..." id="mobileSearchInput">
+          <button class="mobile-search-close" id="mobileSearchClose">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="icons">
+        <div class="login-dropdown-wrap" id="loginDropdownWrap">
+          <button class="login-trigger" id="loginTrigger">
+            <i class="fas fa-user"></i>
+            <span class="login-label">Login</span>
+           
+          </button>
+          <div class="login-dropdown-card" id="loginDropdownCard">
+            <p class="dropdown-heading">Welcome to ARTeVO</p>
+            <a href="/tryartevo/login.html" class="dropdown-row">
+              <div class="dropdown-icon-wrap customer-icon">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <div class="dropdown-text">
+                <span class="dropdown-title">Customer Login</span>
+                <span class="dropdown-sub">Shop and explore</span>
+              </div>
+            </a>
+            <a href="/tryartevo/sellerlogin.html" class="dropdown-row">
+              <div class="dropdown-icon-wrap artisan-icon">
+                <i class="fas fa-paint-brush"></i>
+              </div>
+              <div class="dropdown-text">
+                <span class="dropdown-title">Artisan Login</span>
+                <span class="dropdown-sub">Sell your crafts</span>
+              </div>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="/tryartevo/signup.html" class="dropdown-signup-btn">Create Account</a>
+          </div>
+        </div>
+
+        <div class="icons-divider"></div>
+
+        <a href="#" id="wishlistBtn" class="icon-btn">
+          <i class="fas fa-heart"></i>
+          <span class="icon-badge" id="wishlistCount" style="display:none;">0</span>
+        </a>
+
+        <div class="cart-icon icon-btn" id="cartBtn">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="icon-badge" id="cartCount">0</span>
+        </div>
+
+        <button class="hamburger-btn" id="hamburgerBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- DESKTOP NAV MENU -->
+    <nav class="menu desktop-menu">
+      <a href="./index.html">Home</a>
+      <div class="mega-wrap">
+        <a href="./categories/Ceramic_ClayArts/all.html" class="mega-trigger">Categories</a>
+        <div class="mega-dropdown">
+          <div class="mega-inner">
+
+            <div class="mega-col">
+              <div class="mega-col-title">CERAMIC & CLAY ARTS</div>
+              <a href="./categories/Ceramic_ClayArts/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/Ceramic_ClayArts/product1.html" class="mega-link">Handmade Crochet Cardigan</a>
+              <a href="./categories/Ceramic_ClayArts/product2.html" class="mega-link">Handmade Crochet Heart Tote
+                Bag</a>
+              <a href="./categories/Ceramic_ClayArts/product3.html" class="mega-link">Handmade Crochet Floral Scarf</a>
+              <a href="./categories/Ceramic_ClayArts/product4.html" class="mega-link">Classic Cable Knit Sweater</a>
+              <a href="./categories/Ceramic_ClayArts/product5.html" class="mega-link">V-Neck Cable Knit Sweater</a>
+            </div>
+
+            <div class="mega-col">
+              <div class="mega-col-title">CONTEMPORARY DECORATIVE ARTS</div>
+              <a href="./categories/CotemporaryDecorativeArts/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/CotemporaryDecorativeArts/product6.html" class="mega-link">Wax Work Angel
+                Sculpture</a>
+              <a href="./categories/CotemporaryDecorativeArts/product7.html" class="mega-link">Rose Bliss Bouquet
+                Candle</a>
+              <a href="./categories/CotemporaryDecorativeArts/product8.html" class="mega-link">Elegant Sculpted Wax
+                Candle</a>
+              <a href="./categories/CotemporaryDecorativeArts/product9.html" class="mega-link">Divine Radha Krishna
+                Resin Frame</a>
+            </div>
+
+            <div class="mega-col">
+              <div class="mega-col-title">DECORATIVE ARTWORKS</div>
+              <a href="./categories/DecorativeArtworks/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/DecorativeArtworks/product10.html" class="mega-link">Madhubani Paintings</a>
+              <a href="./categories/DecorativeArtworks/product11.html" class="mega-link">Warli Art</a>
+            </div>
+
+            <div class="mega-col">
+              <div class="mega-col-title">TEXTILES & FIBER ARTS</div>
+              <a href="./categories/Textiles_FiberArts/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/Textiles_FiberArts/product12.html" class="mega-link">Blue Ceramic Pottery</a>
+              <a href="./categories/Textiles_FiberArts/product13.html" class="mega-link">Pottery Work</a>
+            </div>
+
+            <div class="mega-col">
+              <div class="mega-col-title">WOOD & BAMBOO CRAFTMANSHIP</div>
+              <a href="./categories/Wood_BambooCraftmanship/all.html" class="mega-link view-all">View All</a>
+              <a href="./categories/Wood_BambooCraftmanship/product14.html" class="mega-link">Hand-Carved Wooden
+                Decorative Sculpture</a>
+              <a href="./categories/Wood_BambooCraftmanship/product15.html" class="mega-link">Hand-Carved Wooden Ganesha
+                Sculpture</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <a href="./artisans.html">Artisans</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./seller.html">Become a Seller</a>
+    </nav>
+
+  </header>
+  <!-- ===== HEADER END ===== -->
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Shopping Bag</h3>
+      <span class="close-cart">&times;</span>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="total">Total: ₹<span id="cartTotal">0</span></div>
+      <button class="checkout-btn">Checkout</button>
+    </div>
+  </div>
+<!-- MOBILE DRAWER OVERLAY -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span class="drawer-logo">ARTeVO</span>
+      <button class="drawer-close" id="drawerClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="drawer-body">
+
+      <!-- USER INFO — shown when logged in (cart.js populates) -->
+      <div class="drawer-section" id="drawerUserSection" style="display:none;">
+        <p class="drawer-section-label">My Account</p>
+        <div class="drawer-user-box">
+          <div class="drawer-user-avatar" id="drawerUserInitials">?</div>
+          <div>
+            <div class="drawer-user-name" id="drawerUserName">My Profile</div>
+            <div class="drawer-user-sub" id="drawerUserEmail"></div>
+          </div>
+        </div>
+        <a href="/tryartevo/profile.html">
+          <i class="fas fa-user"></i> My Profile
+        </a>
+        <a href="/tryartevo/profile.html?panel=orders">
+          <i class="fas fa-box"></i> My Orders
+        </a>
+      </div>
+
+      <!-- CART + WISHLIST — always visible -->
+      <div class="drawer-section">
+        <p class="drawer-section-label">Shopping</p>
+        <a href="#" id="drawerCartBtn">
+          <i class="fas fa-shopping-cart"></i> My Cart
+          <span class="drawer-badge" id="drawerCartCount">0</span>
+        </a>
+        <a href="/tryartevo/profile.html?panel=wishlist">
+          <i class="fas fa-heart"></i> My Wishlist
+          <span class="drawer-badge" id="drawerWishlistCount">0</span>
+        </a>
+      </div>
+
+      <!-- NAVIGATION -->
+      <div class="drawer-section">
+        <p class="drawer-section-label">Navigation</p>
+        <a href="/tryartevo/index.html">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="/tryartevo/categories/Ceramic_ClayArts/all.html">
+          <i class="fas fa-th-large"></i> All Products
+        </a>
+        <a href="/tryartevo/artisans.html">
+          <i class="fas fa-users"></i> Artisan Stories
+        </a>
+        <a href="/tryartevo/about.html">
+          <i class="fas fa-info-circle"></i> About Us
+        </a>
+        <a href="/tryartevo/contact.html">
+          <i class="fas fa-map-marker-alt"></i> Contact
+        </a>
+      </div>
+
+      <!-- BUSINESS -->
+      <div class="drawer-section">
+        <p class="drawer-section-label">Business</p>
+        <!-- FIXED: Now links to artisan login -->
+        <a href="/tryartevo/sellerlogin.html">
+          <i class="fas fa-store"></i> Sell on ARTeVO
+        </a>
+      </div>
+
+      <!-- GET STARTED — shown when NOT logged in -->
+      <div class="drawer-section" id="drawerAuthSection">
+        <p class="drawer-section-label">Get Started</p>
+        <a href="/tryartevo/signup.html" class="drawer-signup">
+          <i class="fas fa-user-plus"></i> Sign Up
+        </a>
+        <a href="/tryartevo/login.html" class="drawer-login-btn">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+      </div>
+
+      <!-- LOGOUT — shown when logged in -->
+      <div class="drawer-section" id="drawerLogoutSection" style="display:none;">
+        <button class="drawer-logout-btn" id="drawerLogoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Log Out
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Empty cart message -->
+  <div id="emptyCartMsg" style="display:none;text-align:center;padding:80px 20px;">
+    <i class="fas fa-shopping-cart" style="font-size:64px;color:#e0d6cf;margin-bottom:20px;display:block;"></i>
+    <h2 style="color:#3e2723;margin-bottom:12px;">Your cart is empty</h2>
+    <p style="color:#888;margin-bottom:24px;">Add some products before checkout</p>
+    <a href="./seller.html"
+      style="background:#8d6e63;color:white;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600;">
+      Continue Shopping
+    </a>
+  </div>
+
+  <!-- MAIN CHECKOUT -->
+  <main class="checkout-container premium-checkout" id="checkoutMain">
+
+    <!-- LEFT COLUMN -->
+    <section class="checkout-left">
+
+      <!-- CONTACT -->
+      <div class="checkout-section">
+        <h2>Contact</h2>
+        <form id="checkoutForm">
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="Email" id="email" required>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="subscribe" checked>
+            <label for="subscribe">Email me with news and offers</label>
+          </div>
+        </form>
+      </div>
+
+      <!-- DELIVERY -->
+      <div class="checkout-section">
+        <h2>Delivery</h2>
+
+        <div class="input-group">
+          <label>Country / Region</label>
+          <select id="country">
+            <option value="India" selected>India</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="input-group">
+            <input type="text" id="firstName" placeholder="First Name" required>
+          </div>
+          <div class="input-group">
+            <input type="text" id="lastName" placeholder="Last Name" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="address" placeholder="Address (House No, Street, Area)" required>
+        </div>
+
+        <div class="form-row">
+          <div class="input-group">
+            <input type="text" id="city" placeholder="City" required>
+          </div>
+          <div class="input-group">
+            <select id="state" required>
+              <option value="" disabled selected>Select State</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Goa">Goa</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Kerala">Kerala</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="input-group">
+            <input type="text" id="pincode" placeholder="PIN Code" required maxlength="6">
+          </div>
+          <div class="input-group">
+            <input type="tel" id="phone" placeholder="Phone" required maxlength="10">
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="saveInfo">
+          <label for="saveInfo">Save this information for next time</label>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="smsOffer">
+          <label for="smsOffer">Text me with news and offers</label>
+        </div>
+      </div>
+
+      <!-- SHIPPING METHOD -->
+      <div class="checkout-section">
+        <h2>Shipping Method</h2>
+        <p class="shipping-placeholder">Enter your shipping address to view available shipping methods</p>
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="checkout-section">
+        <h2>Payment</h2>
+        <p class="payment-subtitle">All transactions are secure and encrypted.</p>
+        <div class="payment-options">
+          <label class="payment-radio">
+            <input type="radio" name="payment" value="card" checked>
+            💳 Credit / Debit Card
+            <span class="icons"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i></span>
+          </label>
+          <label class="payment-radio">
+            <input type="radio" name="payment" value="upi">
+            📱 UPI Payment (Google Pay, PhonePe, Paytm)
+            <span class="icons"><i class="fas fa-qrcode"></i></span>
+          </label>
+          <label class="payment-radio">
+            <input type="radio" name="payment" value="cod">
+            🏠 Cash on Delivery (COD)
+          </label>
+        </div>
+      </div>
+
+      <!-- BILLING ADDRESS -->
+      <div class="checkout-section">
+        <h2>Billing Address</h2>
+        <label class="billing-radio">
+          <input type="radio" name="billing" value="same" checked> Same as shipping address
+        </label>
+        <label class="billing-radio">
+          <input type="radio" name="billing" value="different"> Use a different billing address
+        </label>
+        <div id="billingForm" class="hidden">
+          <div class="form-row">
+            <div class="input-group">
+              <input type="text" id="billFirstName" placeholder="First Name">
+            </div>
+            <div class="input-group">
+              <input type="text" id="billLastName" placeholder="Last Name">
+            </div>
+          </div>
+          <div class="input-group">
+            <input type="text" id="billAddress" placeholder="Address">
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <input type="text" id="billCity" placeholder="City">
+            </div>
+            <div class="input-group">
+              <select id="billState">
+                <option value="" disabled selected>Select State</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Delhi">Delhi</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <input type="text" id="billPincode" placeholder="PIN Code">
+            </div>
+            <div class="input-group">
+              <input type="tel" id="billPhone" placeholder="Phone">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ERROR BOX -->
+      <div id="checkoutError"
+        style="display:none;background:#fff0f0;border:1px solid #ffcdd2;color:#c62828;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:14px;">
+      </div>
+
+      <!-- PAY NOW -->
+      <div class="checkout-section">
+        <button class="btn pay-now-btn" id="payNowBtn">Pay now</button>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: ORDER SUMMARY -->
+    <aside class="checkout-right">
+      <div class="order-summary">
+        <h2>Your Order</h2>
+
+        <div id="checkoutItems" class="checkout-product-list">
+          <div style="text-align:center;padding:20px;color:#888;">
+            <i class="fas fa-spinner fa-spin"></i> Loading cart...
+          </div>
+        </div>
+
+        <div class="discount-box">
+          <input type="text" placeholder="Discount code or gift card">
+          <button class="btn apply-btn">Apply</button>
+        </div>
+
+        <div class="rewards-box">
+          <p>You'll earn Artisan Rewards on this order. The rewards cashback will be credited in your account upon
+            order delivery and you can redeem it on your next purchase.</p>
+          <a href="#">Learn More</a>
+        </div>
+
+        <div class="price-breakdown">
+          <div class="row">
+            <span>Subtotal</span>
+            <span>₹<span id="checkoutSubtotal">0</span></span>
+          </div>
+          <div class="row">
+            <span>Shipping</span>
+            <span id="checkoutShipping">Calculating...</span>
+          </div>
+          <div class="row">
+            <span>GST (18%)</span>
+            <span>₹<span id="checkoutTax">0</span></span>
+          </div>
+          <div class="row total">
+            <span>Total</span>
+            <span>₹<span id="checkoutTotal">0</span></span>
+          </div>
+        </div>
+
+        <div class="support-box">
+          <h4>Reach out to us</h4>
+          <div class="support-buttons">
+            <button><i class="fab fa-whatsapp"></i> WhatsApp</button>
+            <button><i class="fas fa-envelope"></i> Email us</button>
+            <button><i class="fas fa-phone"></i> Call us</button>
+          </div>
+          <div class="trust-section">
+            <p>Trusted by 5 Lakh+ craft lovers | India's 100+ Artisan Clusters</p>
+            <ul>
+              <li>Secure Payments</li>
+              <li>Worldwide Shipping</li>
+              <li>Full Tracking Support</li>
+              <li>Sustainable packaging</li>
+            </ul>
+            <div class="trust-logos">
+              <i class="fab fa-google"></i>
+              <i class="fab fa-facebook"></i>
+              <i class="fab fa-trustpilot"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>ARTeVO</h2>
+        <p>From Tradition to Transformation</p>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About Us</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./artisans.html">Artisans</a>
+        <a href="./contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h3>HELP</h3>
+        <a href="./payment.html">Payment</a>
+        <a href="./shipping.html">Shipping Policy</a>
+        <a href="./returnscancellation.html">Returns & Cancellation</a>
+        <a href="./privacypolicy.html">Privacy Policy</a>
+        <a href="./termscondiotions.html">Terms & Conditions</a>
+      </div>
+      <div class="footer-social">
+        <h3>Connect With Us</h3>
+        <a href="https://www.instagram.com/_artevo_25?igsh=MTljNDd3cjE0aDZ1aA==">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-newsletter">
+      <h3>Subscribe to our Newsletter</h3>
+      <div class="newsletter-box">
+        <input type="email" placeholder="Enter Email Address" />
+        <button>Subscribe</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>📧 artevo.startup@gmail.com</p>
+      <p>📍 Maharashtra, India</p>
+      <p class="copyright">© 2025 ARTeVO. All Rights Reserved. | Terms & Conditions | Privacy Policy | Return Policy</p>
+      <p>VM</p>
+    </div>
+  </footer>
+
+  <!-- cart.js MUST load before checkout.js -->
+  <script src="./assets/js/cart.js"></script>
+  <script src="./assets/js/checkout.js"></script>
+  <script src="./assets/js/search.js"></script>
+
+</body>
+
+</html>

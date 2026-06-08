@@ -1,0 +1,176 @@
+/* =========================
+   CART SIDEBAR (GLOBAL PRO VERSION)
+========================= */
+
+/* Cart Icon */
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+}
+
+#cartCount {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: #b08968;
+    color: #fff;
+    font-size: 11px;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 600;
+}
+
+/* Overlay */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 1999;
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Sidebar */
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 400px;
+    max-width: 95%;
+    height: 100vh;
+    background: #fffdfb;
+    box-shadow: -10px 0 35px rgba(0,0,0,0.18);
+    z-index: 2000;
+    transition: 0.4s ease;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+/* Header */
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-header h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #3e2723;
+}
+
+.close-cart {
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.close-cart:hover {
+    color: #b08968;
+}
+
+/* Items */
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 1.5rem;
+}
+
+.cart-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0e6e1;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item h4 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.cart-item p {
+    font-size: 0.9rem;
+    color: #7b5e57;
+}
+
+/* Remove Button */
+
+.cart-item button {
+    margin-top: 6px;
+    background: none;
+    border: none;
+    color: #b08968;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0;
+    transition: 0.3s ease;
+}
+
+.cart-item button:hover {
+    color: #7f5539;
+    text-decoration: underline;
+}
+
+/* Footer */
+
+.cart-footer {
+    border-top: 1px solid #eee;
+    padding-top: 1.5rem;
+}
+
+.total {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Checkout Button */
+
+.checkout-btn {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, #b08968, #7f5539);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.checkout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}

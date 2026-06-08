@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | ARTeVO</title>
+    <link rel="stylesheet" href="./assets/css/foothead.css">
+    <link rel="stylesheet" href="./assets/css/auth.css">
+    <link rel="stylesheet" href="./assets/css/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- ===== HEADER START ===== -->
+    <header class="header">
+        <div class="top-nav">
+            <a href="./index.html" style="text-decoration:none;">
+                <div class="logo">ARTeVO</div>
+            </a>
+            <!-- DESKTOP SEARCH -->
+            <div class="search-box desktop-search">
+                <input type="text" placeholder="Search for products...">
+                <button onclick="searchProduct()">Search</button>
+            </div>
+            <div class="mobile-search-wrap">
+                <button class="mobile-search-icon" id="mobileSearchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="mobile-search-box" id="mobileSearchBox">
+                    <input type="text" placeholder="Search products..." id="mobileSearchInput">
+                    <button class="mobile-search-close" id="mobileSearchClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="icons">
+                <div class="login-dropdown-wrap" id="loginDropdownWrap">
+                    <button class="login-trigger" id="loginTrigger">
+                        <i class="fas fa-user"></i>
+                        <span class="login-label">Login</span>
+                        
+                    </button>
+                    <div class="login-dropdown-card" id="loginDropdownCard">
+                        <p class="dropdown-heading">Welcome to ARTeVO</p>
+                        <a href="./login.html" class="dropdown-row">
+                            <div class="dropdown-icon-wrap customer-icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="dropdown-text">
+                                <span class="dropdown-title">Customer Login</span>
+                                <span class="dropdown-sub">Shop and explore</span>
+                            </div>
+
+                        </a>
+                        <a href="./sellerlogin.html" class="dropdown-row">
+                            <div class="dropdown-icon-wrap artisan-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <div class="dropdown-text">
+                                <span class="dropdown-title">Artisan Login</span>
+                                <span class="dropdown-sub">Sell your crafts</span>
+                            </div>
+
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="./signup.html" class="dropdown-signup-btn">Create Account</a>
+                    </div>
+                </div>
+                <div class="icons-divider"></div>
+                <a href="#" id="wishlistBtn" class="icon-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="icon-badge" id="wishlistCount" style="display:none;">0</span>
+                </a>
+                <div class="cart-icon icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="icon-badge" id="cartCount">0</span>
+                </div>
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- DESKTOP NAV MENU -->
+        <nav class="menu desktop-menu">
+            <a href="./index.html">Home</a>
+            <div class="mega-wrap">
+                <a href="./categories/Ceramic_ClayArts/all.html" class="mega-trigger">Categories</a>
+                <div class="mega-dropdown">
+                    <div class="mega-inner">
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">TEXTILES & FIBER ARTS</div>
+                            <a href="./categories/Ceramic_ClayArts/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/Ceramic_ClayArts/product1.html" class="mega-link">Handmade Crochet
+                                Cardign</a>
+                            <a href="./categories/Ceramic_ClayArts/product2.html" class="mega-link">Handmade Crochet
+                                Heart Tote Bag</a>
+                            <a href="./categories/Ceramic_ClayArts/product3.html" class="mega-link">Handmade Crochet
+                                Floarl Scarf</a>
+                            <a href="./categories/Ceramic_ClayArts/product4.html" class="mega-link">Classic Cable Knit
+                                Sweater</a>
+                            <a href="./categories/Ceramic_ClayArts/product5.html" class="mega-link">V-Neck Cable Knit
+                                Sweater</a>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">CONTEMPORARY DECORATIVE ARTS</div>
+                            <a href="./categories/CotemporaryDecorativeArts/all.html" class="mega-link view-all">View
+                                All</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product6.html" class="mega-link">Wax Work
+                                Angel Sculpture</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product7.html" class="mega-link">Rose Bliss
+                                Bouquet Candle</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product8.html" class="mega-link">ELegant
+                                Scuplted Wax Candle</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product9.html" class="mega-link">Divine
+                                Radha Krsihna Resin Frame</a>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">DECORATIVE ARTWORKS</div>
+                            <a href="./categories/DecorativeArtworks/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/DecorativeArtworks/product10.html" class="mega-link">Madhubani
+                                Paintings</a>
+                            <a href="./categories/DecorativeArtworks/product11.html" class="mega-link">Warli Art</a>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">CERAMIC & CLAY ARTS</div>
+                            <a href="./categories/Textiles_FiberArts/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/Textiles_FiberArts/product12.html" class="mega-link">Blue Ceramic
+                                Pottery</a>
+                            <a href="./categories/Textiles_FiberArts/product13.html" class="mega-link">Pottery Work</a>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">WOOD & BAMBOO CRAFTMANSHIP</div>
+                            <a href="./categories/Wood_BambooCraftmanship/all.html" class="mega-link view-all">View
+                                All</a>
+                            <a href="./categories/Wood_BambooCraftmanship/product14.html" class="mega-link">Hand-Craved
+                                Wooden Decorative Sculpture</a>
+                            <a href="./categories/Wood_BambooCraftmanship/product15.html" class="mega-link">and-Craved
+                                Wooden Ganesha Sculpture</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <a href="./artisans.html">Artisans</a>
+            <a href="./about.html">About</a>
+            <a href="./contact.html">Contact</a>
+            <a href="./seller.html">Become a Seller</a>
+        </nav>
+    </header>
+    <!-- MOBILE DRAWER OVERLAY -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <span class="drawer-logo">ARTeVO</span>
+            <button class="drawer-close" id="drawerClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="drawer-body">
+
+            <!-- USER INFO — shown when logged in (cart.js populates) -->
+            <div class="drawer-section" id="drawerUserSection" style="display:none;">
+                <p class="drawer-section-label">My Account</p>
+                <div class="drawer-user-box">
+                    <div class="drawer-user-avatar" id="drawerUserInitials">?</div>
+                    <div>
+                        <div class="drawer-user-name" id="drawerUserName">My Profile</div>
+                        <div class="drawer-user-sub" id="drawerUserEmail"></div>
+                    </div>
+                </div>
+                <a href="/tryartevo/profile.html">
+                    <i class="fas fa-user"></i> My Profile
+                </a>
+                <a href="/tryartevo/profile.html?panel=orders">
+                    <i class="fas fa-box"></i> My Orders
+                </a>
+            </div>
+
+            <!-- CART + WISHLIST — always visible -->
+            <div class="drawer-section">
+                <p class="drawer-section-label">Shopping</p>
+                <a href="#" id="drawerCartBtn">
+                    <i class="fas fa-shopping-cart"></i> My Cart
+                    <span class="drawer-badge" id="drawerCartCount">0</span>
+                </a>
+                <a href="/tryartevo/profile.html?panel=wishlist">
+                    <i class="fas fa-heart"></i> My Wishlist
+                    <span class="drawer-badge" id="drawerWishlistCount">0</span>
+                </a>
+            </div>
+
+            <!-- NAVIGATION -->
+            <div class="drawer-section">
+                <p class="drawer-section-label">Navigation</p>
+                <a href="/tryartevo/index.html">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="/tryartevo/categories/Ceramic_ClayArts/all.html">
+                    <i class="fas fa-th-large"></i> All Products
+                </a>
+                <a href="/tryartevo/artisans.html">
+                    <i class="fas fa-users"></i> Artisan Stories
+                </a>
+                <a href="/tryartevo/about.html">
+                    <i class="fas fa-info-circle"></i> About Us
+                </a>
+                <a href="/tryartevo/contact.html">
+                    <i class="fas fa-map-marker-alt"></i> Contact
+                </a>
+            </div>
+
+            <!-- BUSINESS -->
+            <div class="drawer-section">
+                <p class="drawer-section-label">Business</p>
+                <!-- FIXED: Now links to artisan login -->
+                <a href="/tryartevo/sellerlogin.html">
+                    <i class="fas fa-store"></i> Sell on ARTeVO
+                </a>
+            </div>
+
+            <!-- GET STARTED — shown when NOT logged in -->
+            <div class="drawer-section" id="drawerAuthSection">
+                <p class="drawer-section-label">Get Started</p>
+                <a href="/tryartevo/signup.html" class="drawer-signup">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </a>
+                <a href="/tryartevo/login.html" class="drawer-login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </div>
+
+            <!-- LOGOUT — shown when logged in -->
+            <div class="drawer-section" id="drawerLogoutSection" style="display:none;">
+                <button class="drawer-logout-btn" id="drawerLogoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Log Out
+                </button>
+            </div>
+
+        </div>
+    </div>
+    <!-- ===== HEADER END ===== -->
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Bag</h3>
+            <span class="close-cart">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="total">Total: ₹<span id="cartTotal">0</span></div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- ================= DASHBOARD SECTION ================= -->
+    <section class="dashboard-section">
+        <div class="dashboard-container">
+            <div class="dashboard">
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="sidebar">
+                    <div class="profile-box">
+                        <div class="avatar">
+                            <img id="profileImage" />
+                            <span id="avatarInitials"></span>
+                        </div>
+                        <h3 id="sidebarName"></h3>
+                        <div class="live-time">
+                            <span><i class="fas fa-clock"></i></span>
+                            <span id="clock"></span>
+                        </div>
+                    </div>
+
+                    <ul class="sidebar-menu">
+                        <li class="menu-item active" data-target="profile">
+                            <span><i class="fas fa-user"></i></span> My Profile
+                        </li>
+                        <li class="menu-item" data-target="rewards">
+                            <span><i class="fas fa-gift"></i></span> Artisan Rewards
+                            <span class="badge">₹100</span>
+                        </li>
+                        <li class="menu-item" data-target="address">
+                            <span><i class="fas fa-map-marker-alt"></i></span> Delivery Address
+                            <span class="badge">1</span>
+                        </li>
+                        <li class="menu-item" data-target="orders">
+                            <span><i class="fas fa-shopping-bag"></i></span> Order History
+                            <span class="badge">1</span>
+                        </li>
+                        <li class="menu-item" data-target="wishlist">
+                            <span><i class="fas fa-heart"></i></span> My Wishlist
+                            <span class="badge">0</span>
+                        </li>
+                        <li class="menu-item" data-target="logout">
+                            <span><i class="fas fa-sign-out-alt"></i></span> Log Out
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- ================= CONTENT ================= -->
+                <main class="content">
+
+                    <h1 class="greeting" id="greetingText"></h1>
+
+                    <!-- Profile Panel -->
+                    <section id="profile" class="panel active">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>My Profile</h2>
+                                <button type="button" class="edit-btn">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                            <form class="profile-form">
+                                <div class="form-row">
+                                    <input type="text" id="firstName" readonly>
+                                    <input type="text" id="lastName" readonly>
+                                </div>
+                                <input type="email" id="email" readonly>
+                                <input type="text" id="phone" readonly>
+                                <div class="dob">
+                                    <input type="text" placeholder="DD">
+                                    <input type="text" placeholder="MM">
+                                    <input type="text" placeholder="YYYY">
+                                </div>
+                                <div class="gender">
+                                    <label><input type="radio" name="gender"> Male</label>
+                                    <label><input type="radio" name="gender"> Female</label>
+                                    <label><input type="radio" name="gender"> Other</label>
+                                </div>
+                                <button type="button" id="saveProfile" class="save-btn" style="display:none;">
+                                    Save Changes
+                                </button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- Rewards Panel -->
+                    <section id="rewards" class="panel">
+                        <div class="card">
+                            <h2>Artisan Rewards</h2>
+                            <p>Your current balance: ₹100</p>
+                        </div>
+                    </section>
+
+                    <!-- Delivery Address Panel -->
+                    <section id="address" class="panel">
+                        <div class="card">
+                            <h2>Delivery Address</h2>
+                        </div>
+                    </section>
+
+                    <!-- Order History Panel -->
+                    <section id="orders" class="panel">
+                        <div class="card">
+                            <h2>Order History</h2>
+                        </div>
+                    </section>
+
+                    <!-- Wishlist Panel -->
+                    <section id="wishlist" class="panel">
+                        <div class="card">
+                            <h2>My Wishlist</h2>
+                            <div id="wishlistItems" class="wishlist-grid"></div>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+        </div>
+    </section>
+    <!-- ================= DASHBOARD SECTION END ================= -->
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>ARTeVO</h2>
+                <p>From Tradition to Transformation</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="./index.html">Home</a>
+                <a href="./about.html">About Us</a>
+                <a href="./shop.html">Shop</a>
+                <a href="./artisan.html">Artisans</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+            <div class="footer-links">
+                <h3>HELP</h3>
+                <a href="./payment.html">Payment</a>
+                <a href="./shipping.html">Shipping Policy</a>
+                <a href="./returnscancellation.html">Returns & Cancellation</a>
+                <a href="./privacypolicy.html">Privacy Policy</a>
+                <a href="./termscondiotions.html">Terms & Conditions</a>
+            </div>
+            <div class="footer-social">
+                <h3>Connect With Us</h3>
+                <a href="https://www.instagram.com/_artevo_25?igsh=MTljNDd3cjE0aDZ1aA==">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">YouTube</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-newsletter">
+            <h3>Subscribe to our Newsletter</h3>
+            <div class="newsletter-box">
+                <input type="email" placeholder="Enter Email Address" />
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>📧 artevo.startup@gmail.com</p>
+            <p>📍 Maharashtra, India</p>
+            <p class="copyright">© 2025 ARTeVO. All Rights Reserved. | Terms & Conditions | Privacy Policy | Return
+                Policy</p>
+            <p>VM</p>
+        </div>
+    </footer>
+
+    <!-- ✅ NO type="module" — this was breaking everything -->
+    <script src="./assets/js/cart.js"></script>
+    <script src="./assets/js/profile.js"></script>
+    <script src="./assets/js/search.js"></script>
+
+</body>
+
+</html>

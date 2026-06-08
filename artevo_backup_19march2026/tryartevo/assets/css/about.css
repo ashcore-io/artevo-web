@@ -1,0 +1,265 @@
+:root {
+    --primary: #8d6e63;
+    --secondary: #d7ccc8;
+    --dark: #3e2723;
+    --light: #efebe9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    color: var(--dark);
+    background: var(--light);
+    line-height: 1.7;
+    padding-top: 120px; /* offset for fixed header */
+    overflow-x: hidden;
+}
+
+/* ================= HERO ================= */
+.about-hero {
+    height: 60vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("../img/ai-generated-ai-generative-pottery-ceramics-studio-hand-made-crafts-sculpting-art-process-creation-art-decoration-vibe-graphic-art-photo.jpg") center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.about-hero-content h1 {
+    font-size: 3rem;
+    color: #fff;
+}
+
+.about-hero-content p {
+    color: #f1e8e2;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* ================= ABOUT SECTION ================= */
+.about-section {
+    padding: 80px 8%;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* ================= MISSION ================= */
+.mission-section {
+    background: var(--secondary);
+    padding: 70px 12%;
+    text-align: center;
+}
+
+.mission-section h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.mission-section p {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ================= VALUES ================= */
+.values-section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.values-section h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.values-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.value-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.value-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.value-card p { font-size: 14px; }
+
+/* ── Values subtitle ── */
+.values-subtitle {
+    color: #8d6e63;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* ── Value icon circle ── */
+.value-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #f0e6df, #e8d5cc);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px auto;
+    transition: 0.3s ease;
+}
+
+.value-icon i {
+    font-size: 22px;
+    color: #8d6e63;
+}
+
+.value-card:hover .value-icon {
+    background: linear-gradient(135deg, #8d6e63, #6d4c41);
+    transform: scale(1.1);
+}
+
+.value-card:hover .value-icon i {
+    color: white;
+}
+
+/* ================= CTA ================= */
+.about-cta {
+    background: var(--primary);
+    color: white;
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.about-cta h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 30px;
+    background: #fff;
+    color: var(--primary);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+    color: white;
+}
+
+/* ===============================================
+   MOBILE (max-width: 768px)
+   — DESKTOP COMPLETELY UNTOUCHED ABOVE
+   =============================================== */
+@media (max-width: 768px) {
+
+    /* Body offset for smaller header */
+    body { padding-top: 70px; }
+
+    /* ── Hero ── */
+    .about-hero {
+        height: 45vh;
+        min-height: 220px;
+    }
+
+    .about-hero-content h1 {
+        font-size: 1.8rem;
+        line-height: 1.3;
+    }
+
+    .about-hero-content p { font-size: 14px; }
+
+    /* ── About section ── */
+    .about-section { padding: 40px 16px; }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .about-text h2 {
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+    }
+
+    .about-text p { font-size: 14px; }
+
+    /* ── Mission ── */
+    .mission-section { padding: 40px 16px; }
+
+    .mission-section h2 { font-size: 1.5rem; }
+    .mission-section p { font-size: 14px; }
+
+    /* ── Values ── */
+    .values-section { padding: 40px 16px; }
+    .values-section h2 { font-size: 1.5rem; }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .value-card {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .value-card h3 { font-size: 15px; }
+    .value-card p { font-size: 13px; }
+
+    /* ── CTA ── */
+    .about-cta { padding: 40px 16px; }
+    .about-cta h2 { font-size: 1.4rem; margin-bottom: 16px; }
+}
+
+/* ===============================================
+   SMALL MOBILE (max-width: 480px)
+   =============================================== */
+@media (max-width: 480px) {
+
+    .about-hero-content h1 { font-size: 1.5rem; }
+
+    .values-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .value-card { padding: 16px 12px; }
+}

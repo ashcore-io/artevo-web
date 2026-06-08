@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product | ARTeVO</title>
+    <link rel="stylesheet" href="/tryartevo/assets/css/style.css" />
+    <link rel="stylesheet" href="/tryartevo/assets/css/indiproduct.css" />
+    <link rel="stylesheet" href="/tryartevo/assets/css/foothead.css" />
+    <link rel="stylesheet" href="/tryartevo/assets/css/cart.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        .page-loader{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:16px;color:#8d6e63;}
+        .page-loader i{font-size:40px;} .page-loader p{font-size:16px;font-weight:500;}
+        .page-error{text-align:center;padding:80px 20px;color:#666;}
+        .page-error h2{font-size:28px;color:#3e2723;margin-bottom:12px;}
+        .page-error p{font-size:15px;margin-bottom:24px;}
+        .page-error a{background:#8d6e63;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600;}
+        .related-section{padding:50px 8%;background:#faf8f6;}
+        .related-section h2{font-size:26px;font-weight:600;color:#3e2723;margin-bottom:8px;}
+        .related-section p{color:#8d6e63;margin-bottom:32px;font-size:14px;}
+        .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;}
+        .related-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.06);transition:transform 0.3s;cursor:pointer;text-decoration:none;}
+        .related-card:hover{transform:translateY(-6px);}
+        .related-card img{width:100%;height:220px;object-fit:cover;}
+        .related-card-info{padding:14px 16px;}
+        .related-card-info h4{font-size:14px;font-weight:600;color:#3e2723;margin-bottom:6px;}
+        .review-success{background:#e8f5e9;border:1px solid #c3e6cb;border-radius:8px;padding:12px 16px;color:#2e7d32;font-size:14px;font-weight:600;display:none;margin-bottom:16px;}
+        @media(max-width:768px){.related-grid{grid-template-columns:repeat(2,1fr);gap:14px;}.related-section{padding:30px 16px;}}
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="top-nav">
+        <a href="/tryartevo/index.html" style="text-decoration:none;"><div class="logo">ARTeVO</div></a>
+        <div class="search-box desktop-search"><input type="text" placeholder="Search for products..."><button onclick="searchProduct()">Search</button></div>
+        <div class="mobile-search-wrap">
+            <button class="mobile-search-icon" id="mobileSearchBtn"><i class="fas fa-search"></i></button>
+            <div class="mobile-search-box" id="mobileSearchBox">
+                <input type="text" placeholder="Search products..." id="mobileSearchInput">
+                <button class="mobile-search-close" id="mobileSearchClose"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="icons">
+            <div class="login-dropdown-wrap" id="loginDropdownWrap">
+                <button class="login-trigger" id="loginTrigger">
+                    <i class="fas fa-user"></i><span class="login-label">Login</span>
+                    
+                </button>
+                <div class="login-dropdown-card" id="loginDropdownCard">
+                    <p class="dropdown-heading">Welcome to ARTeVO</p>
+                    <a href="/tryartevo/login.html" class="dropdown-row">
+                        <div class="dropdown-icon-wrap customer-icon"><i class="fas fa-shopping-bag"></i></div>
+                        <div class="dropdown-text"><span class="dropdown-title">Customer Login</span><span class="dropdown-sub">Shop and explore</span></div>
+                    </a>
+                    <a href="/tryartevo/sellerlogin.html" class="dropdown-row">
+                        <div class="dropdown-icon-wrap artisan-icon"><i class="fas fa-paint-brush"></i></div>
+                        <div class="dropdown-text"><span class="dropdown-title">Artisan Login</span><span class="dropdown-sub">Sell your crafts</span></div>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="/tryartevo/signup.html" class="dropdown-signup-btn">Create Account</a>
+                </div>
+            </div>
+            <div class="icons-divider"></div>
+            <a href="#" id="wishlistBtn" class="icon-btn"><i class="fas fa-heart"></i><span class="icon-badge" id="wishlistCount" style="display:none;">0</span></a>
+            <div class="cart-icon icon-btn" id="cartBtn"><i class="fas fa-shopping-cart"></i><span class="icon-badge" id="cartCount">0</span></div>
+            <button class="hamburger-btn" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+    <nav class="menu desktop-menu">
+        <a href="/tryartevo/index.html">Home</a>
+        <div class="mega-wrap">
+            <a href="/tryartevo/categories/Ceramic_ClayArts/all.html" class="mega-trigger">Categories</a>
+            <div class="mega-dropdown"><div class="mega-inner">
+                <div class="mega-col">
+                    <div class="mega-col-title">TEXTILES & FIBER ARTS</div>
+                    <a href="/tryartevo/categories/Ceramic_ClayArts/all.html" class="mega-link view-all">View All</a>
+                    <a href="/tryartevo/categories/Ceramic_ClayArts/product1.html" class="mega-link">Handmade Crochet Cardigan</a>
+                    <a href="/tryartevo/categories/Ceramic_ClayArts/product2.html" class="mega-link">Crochet Heart Tote Bag</a>
+                    <a href="/tryartevo/categories/Ceramic_ClayArts/product3.html" class="mega-link">Crochet Floral Scarf</a>
+                    <a href="/tryartevo/categories/Ceramic_ClayArts/product4.html" class="mega-link">Classic Cable Knit Sweater</a>
+                    <a href="/tryartevo/categories/Ceramic_ClayArts/product5.html" class="mega-link">V-Neck Cable Knit Sweater</a>
+                </div>
+                <div class="mega-col">
+                    <div class="mega-col-title">CONTEMPORARY DECORATIVE ARTS</div>
+                    <a href="/tryartevo/categories/CotemporaryDecorativeArts/all.html" class="mega-link view-all">View All</a>
+                    <a href="/tryartevo/categories/CotemporaryDecorativeArts/product6.html" class="mega-link">Wax Work Angel Sculpture</a>
+                    <a href="/tryartevo/categories/CotemporaryDecorativeArts/product7.html" class="mega-link">Rose Bliss Bouquet Candle</a>
+                    <a href="/tryartevo/categories/CotemporaryDecorativeArts/product8.html" class="mega-link">Elegant Sculpted Wax Candle</a>
+                    <a href="/tryartevo/categories/CotemporaryDecorativeArts/product9.html" class="mega-link">Divine Radha Krishna Resin Frame</a>
+                </div>
+                <div class="mega-col">
+                    <div class="mega-col-title">DECORATIVE ARTWORKS</div>
+                    <a href="/tryartevo/categories/DecorativeArtworks/all.html" class="mega-link view-all">View All</a>
+                    <a href="/tryartevo/categories/DecorativeArtworks/product10.html" class="mega-link">Madhubani Paintings</a>
+                    <a href="/tryartevo/categories/DecorativeArtworks/product11.html" class="mega-link">Warli Art</a>
+                </div>
+                <div class="mega-col">
+                    <div class="mega-col-title">CERAMIC & CLAY ARTS</div>
+                    <a href="/tryartevo/categories/Textiles_FiberArts/all.html" class="mega-link view-all">View All</a>
+                    <a href="/tryartevo/categories/Textiles_FiberArts/product12.html" class="mega-link">Blue Ceramic Pottery</a>
+                    <a href="/tryartevo/categories/Textiles_FiberArts/product13.html" class="mega-link">Pottery Work</a>
+                </div>
+                <div class="mega-col">
+                    <div class="mega-col-title">WOOD & BAMBOO CRAFTSMANSHIP</div>
+                    <a href="/tryartevo/categories/Wood_BambooCraftmanship/all.html" class="mega-link view-all">View All</a>
+                    <a href="/tryartevo/categories/Wood_BambooCraftmanship/product14.html" class="mega-link">Hand-Carved Wooden Sculpture</a>
+                    <a href="/tryartevo/categories/Wood_BambooCraftmanship/product15.html" class="mega-link">Hand-Carved Wooden Ganesha</a>
+                </div>
+            </div></div>
+        </div>
+        <a href="/tryartevo/artisans.html">Artisans</a>
+        <a href="/tryartevo/about.html">About</a>
+        <a href="/tryartevo/contact.html">Contact</a>
+        <a href="/tryartevo/seller.html">Become a Seller</a>
+    </nav>
+</header>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h3>Shopping Bag</h3><span class="close-cart">&times;</span></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer"><div class="total">Total: ₹<span id="cartTotal">0</span></div><button class="checkout-btn">Checkout</button></div>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header"><span class="drawer-logo">ARTeVO</span><button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button></div>
+    <div class="drawer-body">
+        <div class="drawer-section" id="drawerUserSection" style="display:none;">
+            <p class="drawer-section-label">My Account</p>
+            <div class="drawer-user-box">
+                <div class="drawer-user-avatar" id="drawerUserInitials">?</div>
+                <div><div class="drawer-user-name" id="drawerUserName">My Profile</div><div class="drawer-user-sub" id="drawerUserEmail"></div></div>
+            </div>
+            <a href="/tryartevo/profile.html"><i class="fas fa-user"></i> My Profile</a>
+            <a href="/tryartevo/profile.html?panel=orders"><i class="fas fa-box"></i> My Orders</a>
+        </div>
+        <div class="drawer-section">
+            <p class="drawer-section-label">Shopping</p>
+            <a href="#" id="drawerCartBtn"><i class="fas fa-shopping-cart"></i> My Cart <span class="drawer-badge" id="drawerCartCount">0</span></a>
+            <a href="/tryartevo/profile.html?panel=wishlist"><i class="fas fa-heart"></i> My Wishlist <span class="drawer-badge" id="drawerWishlistCount">0</span></a>
+        </div>
+        <div class="drawer-section">
+            <p class="drawer-section-label">Navigation</p>
+            <a href="/tryartevo/index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="/tryartevo/categories/Ceramic_ClayArts/all.html"><i class="fas fa-th-large"></i> All Products</a>
+            <a href="/tryartevo/artisans.html"><i class="fas fa-users"></i> Artisan Stories</a>
+            <a href="/tryartevo/about.html"><i class="fas fa-info-circle"></i> About Us</a>
+            <a href="/tryartevo/contact.html"><i class="fas fa-map-marker-alt"></i> Contact</a>
+        </div>
+        <div class="drawer-section" id="drawerAuthSection">
+            <p class="drawer-section-label">Get Started</p>
+            <a href="/tryartevo/signup.html" class="drawer-signup"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="/tryartevo/login.html" class="drawer-login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+        </div>
+        <div class="drawer-section" id="drawerLogoutSection" style="display:none;">
+            <button class="drawer-logout-btn" id="drawerLogoutBtn"><i class="fas fa-sign-out-alt"></i> Log Out</button>
+        </div>
+    </div>
+</div>
+
+<!-- PRODUCT CONTENT -->
+<div id="productPageRoot">
+    <div class="page-loader"><i class="fas fa-spinner fa-spin"></i><p>Loading product...</p></div>
+</div>
+
+<!-- RELATED PRODUCTS -->
+<div id="relatedSection" style="display:none;">
+    <section class="related-section">
+        <h2>You May Also Like</h2>
+        <p>Handcrafted with love by Indian artisans</p>
+        <div class="related-grid" id="relatedGrid"></div>
+    </section>
+</div>
+
+<!-- Buy Now Popup -->
+<div id="buyNowOverlay" class="overlay" style="display:none;justify-content:center;align-items:center;">
+    <div class="buy-popup">
+        <span class="close-popup" id="closePopupBtn">×</span>
+        <h3>Your Basket</h3>
+        <div class="popup-product">
+            <img id="popupImage" src="">
+            <div class="popup-details">
+                <h4 id="popupName"></h4>
+                <p class="popup-price">₹ <span id="popupPrice">0</span></p>
+                <div class="qty-box">
+                    <button onclick="changeQty(-1)">−</button>
+                    <span id="popupQty">1</span>
+                    <button onclick="changeQty(1)">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="popup-footer">
+            <div class="total"><span>Total Payable</span><span>₹ <span id="popupTotal">0</span></span></div>
+            <button class="checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+</div>
+
+<!-- Image Modal -->
+<div id="imageModal" class="image-modal" onclick="closeImage()">
+    <span class="close-btn">&times;</span>
+    <img id="modalImage">
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand"><h2>ARTeVO</h2><p>From Tradition to Transformation</p></div>
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="/tryartevo/index.html">Home</a>
+            <a href="/tryartevo/about.html">About Us</a>
+            <a href="/tryartevo/artisans.html">Artisans</a>
+            <a href="/tryartevo/contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+            <h3>HELP</h3>
+            <a href="/tryartevo/payment.html">Payment</a>
+            <a href="/tryartevo/shipping.html">Shipping Policy</a>
+            <a href="/tryartevo/returnscancellation.html">Returns & Cancellation</a>
+            <a href="/tryartevo/privacypolicy.html">Privacy Policy</a>
+        </div>
+        <div class="footer-social">
+            <h3>Connect With Us</h3>
+            <a href="https://www.instagram.com/_artevo_25?igsh=MTljNDd3cjE0aDZ1aA==">Instagram</a>
+            <a href="#">Facebook</a><a href="#">YouTube</a><a href="#">LinkedIn</a>
+        </div>
+    </div>
+    <div class="footer-newsletter">
+        <h3>Subscribe to our Newsletter</h3>
+        <div class="newsletter-box"><input type="email" placeholder="Enter Email Address" /><button>Subscribe</button></div>
+    </div>
+    <div class="footer-bottom">
+        <p>📧 artevo.startup@gmail.com</p>
+        <p>📍 Maharashtra, India</p>
+        <p class="copyright">© 2025 ARTeVO. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="/tryartevo/assets/js/cart.js"></script>
+<script src="/tryartevo/assets/js/search.js"></script>
+<script>
+const BACKEND    = "/tryartevo/backend/public/index.php";
+const params     = new URLSearchParams(window.location.search);
+const PRODUCT_ID = parseInt(params.get('id') || '0');
+let currentRating = 0, popupQty = 1, productData = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (!PRODUCT_ID) { showError("No product specified."); return; }
+    loadProduct();
+    document.getElementById('closePopupBtn').addEventListener('click', () => document.getElementById('buyNowOverlay').style.display='none');
+    document.getElementById('buyNowOverlay').addEventListener('click', e => { if(e.target.id==='buyNowOverlay') document.getElementById('buyNowOverlay').style.display='none'; });
+});
+
+async function loadProduct() {
+    try {
+        const res  = await fetch(BACKEND + "?route=product/detail&id=" + PRODUCT_ID);
+        const data = await res.json();
+        if (!data.success) { showError(data.error || "Product not found."); return; }
+        productData = data;
+        document.title = data.product.name + " | ARTeVO";
+        renderProduct(data);
+        renderRelated(data.related || []);
+    } catch(e) { showError("Connection error. Please try again."); }
+}
+
+function iS(url) {
+    if (!url) return '/tryartevo/assets/img/placeholder.jpg';
+    if (url.startsWith('/') || url.startsWith('http')) return url;
+    return '/tryartevo/' + url;
+}
+
+function starsHtml(rating, size) {
+    size = size || '16px';
+    return Array.from({length:5},(_,i)=>`<i class="fas fa-star" style="color:${i<Math.round(rating)?'#c68c53':'#e0d6c6'};font-size:${size};"></i>`).join('');
+}
+
+function renderProduct(data) {
+    const p = data.product, images = data.images||[], reviews = data.reviews||[];
+    const avgRating = parseFloat(data.avg_rating||0), totalRev = data.total_reviews||0;
+    const primaryImg = images.length>0 ? iS(images[0].image_url) : '/tryartevo/assets/img/placeholder.jpg';
+    const hasDiscount = p.discount_price && parseFloat(p.discount_price)>0 && parseFloat(p.discount_price)<parseFloat(p.price);
+    const finalPrice  = hasDiscount ? p.discount_price : p.price;
+    const discPct     = hasDiscount ? Math.round(((p.price-p.discount_price)/p.price)*100) : 0;
+
+    const thumbs = images.map((img,i)=>`<img src="${iS(img.image_url)}" onclick="switchImage('${iS(img.image_url)}')" style="${i===0?'border:2px solid #8d6e63;':'border:1px solid #ddd;'}" alt="img${i+1}">`).join('');
+
+    const revHtml = reviews.length>0
+        ? reviews.map(r=>`<div class="review-card" style="padding:14px 0;border-bottom:1px solid #eee;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <strong style="font-size:14px;">${escHtml(r.customer_name)}</strong>
+                <span style="font-size:12px;color:#aaa;">${formatDate(r.created_at)}</span>
+            </div>
+            <div style="margin-bottom:6px;">${starsHtml(r.rating,'13px')}</div>
+            <p style="font-size:14px;color:#555;line-height:1.6;">${escHtml(r.comment||'')}</p>
+            ${r.admin_reply?`<div style="margin-top:10px;padding:10px 14px;background:#f9f5f0;border-left:3px solid #8d6e63;border-radius:0 8px 8px 0;font-size:13px;color:#5d4037;"><strong>ARTeVO Reply:</strong> ${escHtml(r.admin_reply)}</div>`:''}
+          </div>`).join('')
+        : `<p style="color:#aaa;font-size:14px;padding:20px 0;">No reviews yet. Be the first!</p>`;
+
+    document.getElementById('productPageRoot').innerHTML = `
+    <section class="pdp-container">
+        <div class="pdp-thumbnails">${thumbs}</div>
+        <div class="pdp-main-image">
+            <img id="mainProductImage" src="${primaryImg}" alt="${escHtml(p.name)}" onclick="openImage(this.src)" style="cursor:zoom-in;" />
+        </div>
+        <div class="pdp-info">
+            <p style="font-size:12px;color:#aaa;margin-bottom:8px;">
+                <a href="/tryartevo/index.html" style="color:#aaa;text-decoration:none;">Home</a> / <span style="color:#8d6e63;">${escHtml(p.category_name)}</span>
+            </p>
+            <h1 id="productName">${escHtml(p.name)}</h1>
+            <p class="artisan-name">By: <span style="font-weight:600;font-style:italic;color:#8d6e63;background:#f9f2ef;padding:4px 8px;border-radius:6px;">${escHtml(p.artisan_name)}</span></p>
+            <div class="rating" style="margin:10px 0;">${starsHtml(avgRating)}<span style="color:#555;font-size:14px;margin-left:4px;">(${avgRating} — ${totalRev} review${totalRev!=1?'s':''})</span></div>
+            <div class="price-box">
+                <span class="price">₹${Number(finalPrice).toLocaleString('en-IN')}</span>
+                ${hasDiscount?`<span class="mrp">₹${Number(p.price).toLocaleString('en-IN')}</span>`:''}
+                ${hasDiscount?`<span class="off">${discPct}% OFF</span>`:''}
+            </div>
+            <p style="font-size:13px;margin-bottom:16px;color:${p.stock_quantity>0?'#2e7d32':'#c62828'};">
+                <i class="fas fa-${p.stock_quantity>0?'check-circle':'times-circle'}"></i>
+                ${p.stock_quantity>0?`In Stock (${p.stock_quantity} available)`:'Out of Stock'}
+            </p>
+            ${p.stock_quantity>0?`
+            <div class="pdp-buttons">
+                <button class="add-to-cart" id="addToBagBtn" onclick="handleAddToCart()">Add To Bag</button>
+                <button class="buy-now" onclick="handleBuyNow()">Buy Now</button>
+            </div>`:`
+            <div style="margin:20px 0;"><button disabled style="width:100%;padding:16px;background:#ccc;color:#888;border:none;border-radius:10px;font-size:16px;cursor:not-allowed;">Out of Stock</button></div>`}
+            <div class="product-accordion" style="margin-top:24px;">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)"><h3>Product Details</h3><span>+</span></div>
+                    <div class="accordion-content">
+                        <p style="line-height:1.7;color:#555;">${escHtml(p.description||'Handcrafted with love by skilled Indian artisans.')}</p>
+                        <div class="info-grid" style="margin-top:12px;">
+                            <div><strong>Category</strong></div><div>${escHtml(p.category_name)}</div>
+                            <div><strong>COD Available</strong></div><div>Yes</div>
+                            <div><strong>Return Days</strong></div><div>3</div>
+                            <div><strong>Dispatch Days</strong></div><div>2</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)"><h3>Product Disclosure</h3><span>+</span></div>
+                    <div class="accordion-content">
+                        <div class="info-grid">
+                            <div><strong>Product Type</strong></div><div>Handicraft</div>
+                            <div><strong>MRP</strong></div><div>₹${Number(p.price).toLocaleString('en-IN')} (incl. taxes)</div>
+                            <div><strong>Net Quantity</strong></div><div>1 Unit</div>
+                            <div><strong>Country of Origin</strong></div><div>India</div>
+                            <div><strong>Packed By</strong></div><div>ARTeVO Pvt Ltd</div>
+                            <div><strong>Customer Care</strong></div><div>artevo.startup@gmail.com</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)"><h3>Customer Reviews (${totalRev})</h3><span>+</span></div>
+                    <div class="accordion-content"><div id="reviewList">${revHtml}</div></div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)"><h3>Write a Review</h3><span>+</span></div>
+                    <div class="accordion-content">
+                        <div class="add-review">
+                            <div class="review-success" id="reviewSuccess">✅ Review submitted! Thank you.</div>
+                            <h4>Share Your Experience</h4>
+                            <div style="margin:10px 0;">${[1,2,3,4,5].map(i=>`<span onclick="setRating(${i})" id="star-${i}" style="font-size:26px;cursor:pointer;color:#ccc;">★</span>`).join('')}</div>
+                            <textarea id="reviewText" placeholder="Write your review..." style="width:100%;min-height:90px;padding:10px;border:1px solid #ddd;border-radius:8px;font-family:inherit;font-size:14px;resize:vertical;margin-bottom:10px;outline:none;"></textarea>
+                            <button onclick="submitReview()" style="padding:10px 24px;background:#8d6e63;color:white;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;">Submit Review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>`;
+}
+
+function renderRelated(related) {
+    if (!related||!related.length) return;
+    document.getElementById('relatedGrid').innerHTML = related.map(p=>`
+        <a href="/tryartevo/product.html?id=${p.id}" class="related-card">
+            <img src="${iS(p.image_url)}" alt="${escHtml(p.name)}" onerror="this.src='/tryartevo/assets/img/placeholder.jpg'">
+            <div class="related-card-info">
+                <h4>${escHtml(p.name)}</h4>
+                <span style="font-size:16px;font-weight:700;color:#3e2723;">₹${Number(p.discount_price||p.price).toLocaleString('en-IN')}</span>
+                ${p.discount_price&&parseFloat(p.discount_price)<parseFloat(p.price)?`<span style="font-size:13px;color:#aaa;text-decoration:line-through;margin-left:6px;">₹${Number(p.price).toLocaleString('en-IN')}</span>`:''}
+            </div>
+        </a>`).join('');
+    document.getElementById('relatedSection').style.display='block';
+}
+
+function switchImage(src) { const m=document.getElementById('mainProductImage'); if(m) m.src=src; }
+function openImage(src)   { document.getElementById('modalImage').src=src; document.getElementById('imageModal').style.display='flex'; }
+function closeImage()     { document.getElementById('imageModal').style.display='none'; }
+
+async function handleAddToCart() {
+    const btn=document.getElementById('addToBagBtn');
+    try {
+        const res=await fetch(BACKEND+"?route=me",{credentials:"include"});
+        const d=await res.json();
+        if(!d.success){sessionStorage.setItem("redirectAfterLogin",window.location.href);window.location.href="/tryartevo/login.html";return;}
+    } catch(e){return;}
+    try {
+        await fetch(BACKEND+"?route=cart/add",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({product_id:PRODUCT_ID,quantity:1})});
+    } catch(e){}
+    if(btn){btn.textContent="Added ✔";btn.disabled=true;setTimeout(()=>{btn.textContent="Add To Bag";btn.disabled=false;},1200);}
+}
+
+function handleBuyNow() {
+    if(!productData) return;
+    const p=productData.product, images=productData.images||[];
+    const fp=p.discount_price&&parseFloat(p.discount_price)>0?parseFloat(p.discount_price):parseFloat(p.price);
+    document.getElementById('popupName').textContent=p.name;
+    document.getElementById('popupPrice').textContent=Number(fp).toLocaleString('en-IN');
+    document.getElementById('popupImage').src=images.length>0?iS(images[0].image_url):'';
+    popupQty=1;
+    document.getElementById('popupQty').textContent=1;
+    document.getElementById('popupTotal').textContent=Number(fp).toLocaleString('en-IN');
+    document.getElementById('buyNowOverlay').style.display='flex';
+}
+
+function changeQty(val) {
+    popupQty=Math.max(1,popupQty+val);
+    const fp=parseFloat(productData.product.discount_price||productData.product.price);
+    document.getElementById('popupQty').textContent=popupQty;
+    document.getElementById('popupTotal').textContent=Number(fp*popupQty).toLocaleString('en-IN');
+}
+
+function goToCheckout() {
+    if(!productData) return;
+    const p=productData.product, images=productData.images||[];
+    const fp=parseFloat(p.discount_price||p.price);
+    localStorage.setItem("checkoutProduct",JSON.stringify({name:p.name,price:fp,image:images.length>0?iS(images[0].image_url):'',qty:popupQty,size:'One Size'}));
+    fetch(BACKEND+"?route=me",{credentials:"include"}).then(r=>r.json()).then(d=>{
+        if(!d.success){sessionStorage.setItem("redirectAfterLogin","/tryartevo/checkout.html");window.location.href="/tryartevo/login.html";return;}
+        window.location.href="/tryartevo/checkout.html";
+    });
+}
+
+function setRating(r) {
+    currentRating=r;
+    for(let i=1;i<=5;i++){const s=document.getElementById('star-'+i);if(s)s.style.color=i<=r?'#c68c53':'#ccc';}
+}
+
+async function submitReview() {
+    const comment=(document.getElementById('reviewText')?.value||'').trim();
+    if(!comment){alert('Please write a review.');return;}
+    if(!currentRating){alert('Please select a star rating.');return;}
+    try {
+        const me=await fetch(BACKEND+"?route=me",{credentials:"include"});
+        const md=await me.json();
+        if(!md.success){sessionStorage.setItem("redirectAfterLogin",window.location.href);window.location.href="/tryartevo/login.html";return;}
+    } catch(e){return;}
+    try {
+        const res=await fetch(BACKEND+"?route=review/submit",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({product_id:PRODUCT_ID,rating:currentRating,comment})});
+        const d=await res.json();
+        if(d.success){
+            document.getElementById('reviewText').value='';setRating(0);
+            const s=document.getElementById('reviewSuccess');if(s){s.style.display='block';setTimeout(()=>s.style.display='none',3000);}
+        } else {alert(d.error||'Could not submit review.');}
+    } catch(e){alert('Connection error.');}
+}
+
+function toggleAccordion(el) {
+    const item=el.parentElement, content=item.querySelector('.accordion-content'), icon=item.querySelector('.accordion-header span');
+    const isOpen=content.style.display==='block';
+    document.querySelectorAll('.accordion-content').forEach(c=>c.style.display='none');
+    document.querySelectorAll('.accordion-header span').forEach(s=>s.textContent='+');
+    if(!isOpen){content.style.display='block';icon.textContent='−';}
+}
+
+function showError(msg) {
+    document.getElementById('productPageRoot').innerHTML=`<div class="page-error"><h2>Product Not Found</h2><p>${msg}</p><a href="/tryartevo/index.html">← Back to Home</a></div>`;
+}
+
+function escHtml(str) { if(!str)return''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function formatDate(d) { if(!d)return''; return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
+</script>
+</body>
+</html>

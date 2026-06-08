@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Artisan Login - ARTeVO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/foothead.css">
+    <link rel="stylesheet" href="./assets/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background: #f9f5f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .top-right-link {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            font-size: 13px;
+            color: #666;
+            z-index: 10;
+        }
+
+        .top-right-link a {
+            color: #8d6e63;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .top-right-link a:hover { text-decoration: underline; }
+
+        .login-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 32px rgba(141, 110, 99, 0.14);
+            padding: 48px 44px 40px;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .card-logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: #8d6e63;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 62px;
+            height: 62px;
+            background: linear-gradient(135deg, #f0ebe6, #e8ddd5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+
+        .card-icon i { font-size: 26px; color: #8d6e63; }
+
+        .card-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 32px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        /* ── Input wrap ── */
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrap .icon-left {
+            position: absolute;
+            left: 14px;
+            color: #8d6e63;
+            font-size: 14px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            /* ✅ right padding makes room for eye icon */
+            padding: 13px 46px 13px 40px;
+            border: 1.5px solid rgba(141, 110, 99, 0.28);
+            border-radius: 12px;
+            font-size: 15px;
+            color: #1a1a1a;
+            background: #fff;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        .input-wrap input:focus {
+            border-color: #8d6e63;
+            box-shadow: 0 0 0 3px rgba(141,110,99,0.12);
+        }
+
+        /* ✅ Eye icon — visible brown color, properly sized */
+        .toggle-pass {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #8d6e63;        /* ✅ brand brown — clearly visible */
+            font-size: 16px;       /* ✅ bigger than before */
+            background: none;
+            border: none;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: color 0.2s;
+        }
+
+        .toggle-pass:hover { color: #5c3d35; }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            font-size: 13px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .remember-row label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .remember-row input[type="checkbox"] {
+            accent-color: #8d6e63;
+            width: 15px;
+            height: 15px;
+        }
+
+        .remember-row a {
+            color: #8d6e63;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .remember-row a:hover { text-decoration: underline; }
+
+        .msg-box {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .msg-box.error   { background:#fff0f0; color:#e53935; border:1px solid #fcc; }
+        .msg-box.success { background:#f0fff4; color:#2e7d32; border:1px solid #c3e6cb; }
+        .msg-box.info    { background:#fff8f0; color:#8d6e63; border:1px solid #e0d6cf; }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background: #8d6e63;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .btn-primary:hover { background: #7a5d53; transform: translateY(-1px); }
+        .btn-primary:disabled { background: #c4a99f; cursor: not-allowed; transform: none; }
+
+        .register-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .register-link a {
+            color: #8d6e63;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .register-link a:hover { text-decoration: underline; }
+
+        .customer-link {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .customer-link a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .customer-link a:hover { color: #8d6e63; }
+
+        /* ════════ MOBILE ════════ */
+        @media (max-width: 520px) {
+
+            body {
+                padding: 16px;
+                align-items: flex-start;
+                padding-top: 60px;
+            }
+
+            .top-right-link { top: 14px; right: 16px; font-size: 12px; }
+
+            .login-card { padding: 32px 20px 28px; border-radius: 16px; }
+
+            .card-logo  { font-size: 24px; }
+            .card-icon  { width: 54px; height: 54px; }
+            .card-icon i { font-size: 22px; }
+            .card-title { font-size: 22px; }
+            .card-subtitle { font-size: 13px; margin-bottom: 24px; }
+
+            /* 16px prevents iOS auto-zoom */
+            .input-wrap input {
+                font-size: 16px;
+                padding: 13px 46px 13px 40px;
+            }
+
+            .btn-primary { font-size: 15px; padding: 14px; }
+            .register-link { font-size: 13px; }
+            .customer-link { font-size: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-right-link">
+        Already registered? <a href="./sellerlogin.html">Login</a>
+    </div>
+
+    <div class="login-card">
+
+        <div class="card-logo">ARTeVO</div>
+
+        <div class="card-icon">
+            <i class="fas fa-paint-brush"></i>
+        </div>
+
+        <div class="card-title">Artisan Login</div>
+        <div class="card-subtitle">Sign in to manage your artisan account</div>
+
+        <div class="msg-box" id="msgBox"></div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <div class="input-wrap">
+                <i class="fas fa-envelope icon-left"></i>
+                <input type="email" id="email" placeholder="Enter your email">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+                <i class="fas fa-lock icon-left"></i>
+                <input type="password" id="password" placeholder="Enter your password">
+                <button class="toggle-pass" type="button" onclick="togglePass()">
+                    <i class="fas fa-eye" id="eyeIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="remember-row">
+            <label><input type="checkbox" id="rememberMe"> Remember me</label>
+            <a href="#">Forgot password?</a>
+        </div>
+
+        <button class="btn-primary" id="loginBtn" onclick="doLogin()">
+            <i class="fas fa-sign-in-alt"></i> Login as Artisan
+        </button>
+
+        <div class="register-link">
+            Don't have an artisan account?
+            <a href="./sellerregister.html">Register as Artisan</a>
+        </div>
+
+        <div class="customer-link">
+            <a href="./login.html">Login as Customer Instead</a>
+        </div>
+
+    </div>
+
+    <script>
+        const BACKEND = "/tryartevo/backend/public/index.php";
+
+        function togglePass() {
+            const pwd = document.getElementById("password");
+            const eye = document.getElementById("eyeIcon");
+            if (pwd.type === "password") {
+                pwd.type = "text";
+                eye.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                pwd.type = "password";
+                eye.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        }
+
+        function showMsg(text, type) {
+            const box = document.getElementById("msgBox");
+            box.textContent = text;
+            box.className = "msg-box " + type;
+            box.style.display = "block";
+        }
+
+        async function doLogin() {
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const btn = document.getElementById("loginBtn");
+
+            if (!email || !password) {
+                showMsg("Please enter your email and password.", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+
+            try {
+                const res = await fetch(BACKEND + "?route=artisan/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (data.error) {
+                    showMsg(data.error, "error");
+                } else if (data.success) {
+                    if (data.approval_status === "pending") {
+                        showMsg("Your account is pending admin approval. You'll be notified by email once approved.", "info");
+                    } else if (data.approval_status === "rejected") {
+                        showMsg("Your account was not approved. Please contact support at artevo.startup@gmail.com", "error");
+                    } else if (data.approval_status === "approved") {
+                        showMsg("Login successful! Redirecting...", "success");
+                        setTimeout(() => { window.location.href = "./sellertitans/dashboard.html"; }, 1000);
+                        return;
+                    }
+                }
+            } catch (err) {
+                showMsg("Connection error. Please try again.", "error");
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login as Artisan';
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") doLogin();
+        });
+    </script>
+</body>
+</html>

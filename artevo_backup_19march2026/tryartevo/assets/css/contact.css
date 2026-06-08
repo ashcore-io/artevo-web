@@ -1,0 +1,197 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    padding-top: 120px; /* offset for fixed header */
+    overflow-x: hidden;
+    background: #f9f6f3;
+}
+
+/* ================= CONTACT HERO ================= */
+.contact-hero {
+    background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://images.unsplash.com/photo-1521791136064-7986c2920216");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 20px 80px;
+}
+
+.contact-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.contact-hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* ================= CONTACT SECTION ================= */
+.contact-section {
+    padding: 5rem 8%;
+    background: #f9f6f3;
+}
+
+.contact-container {
+    display: flex;
+    gap: 50px;
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* ================= CONTACT INFO ================= */
+.contact-info {
+    flex: 1;
+}
+
+.contact-info h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #3e2723;
+}
+
+.contact-info p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: #444;
+}
+
+.info-item i {
+    font-size: 1.2rem;
+    color: #8d6e63;
+    width: 20px;
+    flex-shrink: 0;
+}
+
+/* ================= CONTACT FORM ================= */
+.contact-form {
+    flex: 1;
+}
+
+.contact-form h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #3e2723;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #8d6e63;
+    box-shadow: 0 0 0 2px rgba(141,110,99,0.2);
+}
+
+.contact-form .btn {
+    background: #8d6e63;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.contact-form .btn:hover { background: #3e2723; }
+
+/* ===============================================
+   MOBILE (max-width: 768px)
+   — DESKTOP COMPLETELY UNTOUCHED ABOVE
+   =============================================== */
+@media (max-width: 768px) {
+
+    /* Body offset for smaller header */
+    body { padding-top: 70px; }
+
+    /* ── Hero ── */
+    .contact-hero {
+        padding: 40px 16px 36px;
+    }
+
+    .contact-hero h1 { font-size: 1.8rem; }
+    .contact-hero p { font-size: 14px; }
+
+    /* ── Contact section ── */
+    .contact-section { padding: 24px 12px; }
+
+    .contact-container {
+        flex-direction: column;
+        gap: 24px;
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .contact-info,
+    .contact-form { width: 100%; }
+
+    .contact-info h2,
+    .contact-form h2 { font-size: 1.4rem; }
+
+    .contact-info p { font-size: 14px; margin-bottom: 16px; }
+
+    .info-item { font-size: 14px; gap: 12px; }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    /* Full width button on mobile */
+    .contact-form .btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+        border-radius: 10px;
+    }
+}
+
+/* ===============================================
+   SMALL MOBILE (max-width: 480px)
+   =============================================== */
+@media (max-width: 480px) {
+
+    .contact-hero h1 { font-size: 1.5rem; }
+
+    .contact-container { padding: 16px 12px; }
+
+    .contact-info h2,
+    .contact-form h2 { font-size: 1.3rem; }
+}

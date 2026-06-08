@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | ARTeVO</title>
+    <link rel="stylesheet" href="/tryartevo/assets/css/foothead.css">
+    <link rel="stylesheet" href="/tryartevo/assets/css/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8d6e63;
+            --dark: #3e2723;
+            --light: #f8f4f0;
+            --border: #e0d6c6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f4f0;
+            color: #3e2723;
+            margin-top: 120px;
+        }
+
+        .success-wrapper {
+            max-width: 700px;
+            margin: 40px auto 80px;
+            padding: 0 16px;
+        }
+
+        .checkmark-wrap { text-align: center; padding: 40px 20px 24px; }
+
+        .checkmark-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #e8f5e9;
+            border: 4px solid #4caf50;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            animation: popIn 0.5s ease;
+            margin-bottom: 20px;
+        }
+
+        .checkmark-circle i { font-size: 42px; color: #4caf50; animation: checkIn 0.4s ease 0.3s both; }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes checkIn {
+            0% { opacity: 0; transform: scale(0); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .success-title { font-size: 28px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+        .success-sub { color: #888; font-size: 15px; }
+
+        .order-number-box {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .order-number-box .label { font-size: 13px; color: #888; margin-bottom: 6px; }
+        .order-number-box .number { font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
+        .order-number-box .email-note { margin-top: 8px; font-size: 13px; color: #4caf50; }
+
+        .success-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(62,39,35,0.08);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .success-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0e8e0;
+            margin-bottom: 16px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f0eb;
+        }
+
+        .order-item:last-child { border-bottom: none; }
+
+        .order-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+        .order-item-info { flex: 1; min-width: 0; }
+        .order-item-info .name { font-weight: 600; color: var(--dark); font-size: 14px; margin-bottom: 4px; }
+        .order-item-info .meta { font-size: 12px; color: #888; }
+        .order-item-price { font-weight: 700; color: var(--primary); white-space: nowrap; font-size: 14px; }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #f5f0eb;
+            color: #555;
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--dark);
+            padding-top: 12px;
+        }
+
+        .price-row span:last-child { color: var(--primary); }
+
+        .address-block { line-height: 1.8; color: #555; font-size: 14px; }
+        .address-block strong { color: var(--dark); }
+
+        .payment-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f9f6f3;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .delivery-notice {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-radius: 10px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .delivery-notice i { font-size: 20px; }
+
+        /* ── ACTION BUTTONS ── */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            height: 52px;
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary:hover { background: var(--primary); }
+
+        .btn-outline {
+            flex: 1;
+            height: 52px;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        .support-text { text-align: center; font-size: 13px; color: #888; padding: 16px; }
+        .support-text a { color: var(--primary); text-decoration: none; }
+        .loading-state { text-align: center; padding: 60px 20px; color: #888; }
+
+        /* ===============================================
+           MOBILE FIXES
+           =============================================== */
+        @media (max-width: 768px) {
+
+            body { margin-top: 70px; }
+
+            .success-wrapper { padding: 0 12px; margin: 20px auto 60px; }
+            .checkmark-wrap { padding: 24px 16px 16px; }
+            .checkmark-circle { width: 70px; height: 70px; }
+            .checkmark-circle i { font-size: 32px; }
+            .success-title { font-size: 20px; }
+            .success-sub { font-size: 13px; }
+            .order-number-box { padding: 16px; }
+            .order-number-box .number { font-size: 20px; }
+            .success-card { padding: 16px; }
+            .success-card h3 { font-size: 14px; }
+            .order-item img { width: 54px; height: 54px; }
+            .order-item-info .name { font-size: 13px; }
+            .order-item-price { font-size: 13px; }
+            .price-row { font-size: 13px; }
+            .price-row:last-child { font-size: 15px; }
+            .delivery-notice { font-size: 13px; padding: 12px 14px; }
+
+            /* ✅ Buttons stacked full width */
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-primary,
+            .btn-outline {
+                height: 52px;
+                font-size: 15px;
+                border-radius: 10px;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .success-title { font-size: 18px; }
+            .order-number-box .number { font-size: 18px; }
+            .btn-primary, .btn-outline { font-size: 14px; height: 50px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="top-nav">
+            <a href="./index.html" style="text-decoration:none;">
+                <div class="logo">ARTeVO</div>
+            </a>
+            <div class="search-box desktop-search">
+                <input type="text" placeholder="Search for products...">
+                <button onclick="searchProduct()">Search</button>
+            </div>
+            <div class="mobile-search-wrap">
+                <button class="mobile-search-icon" id="mobileSearchBtn"><i class="fas fa-search"></i></button>
+                <div class="mobile-search-box" id="mobileSearchBox">
+                    <input type="text" placeholder="Search products..." id="mobileSearchInput">
+                    <button class="mobile-search-close" id="mobileSearchClose"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="icons">
+                <div class="login-dropdown-wrap" id="loginDropdownWrap">
+                    <button class="login-trigger" id="loginTrigger">
+                        <i class="fas fa-user"></i>
+                        <span class="login-label">Login</span>
+                        
+                    </button>
+                    <div class="login-dropdown-card" id="loginDropdownCard">
+                        <p class="dropdown-heading">Welcome to ARTeVO</p>
+                        <a href="./login.html" class="dropdown-row">
+                            <div class="dropdown-icon-wrap customer-icon"><i class="fas fa-shopping-bag"></i></div>
+                            <div class="dropdown-text">
+                                <span class="dropdown-title">Customer Login</span>
+                                <span class="dropdown-sub">Shop and explore</span>
+                            </div>
+                        </a>
+                        <a href="./sellerlogin.html" class="dropdown-row">
+                            <div class="dropdown-icon-wrap artisan-icon"><i class="fas fa-paint-brush"></i></div>
+                            <div class="dropdown-text">
+                                <span class="dropdown-title">Artisan Login</span>
+                                <span class="dropdown-sub">Sell your crafts</span>
+                            </div>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="./signup.html" class="dropdown-signup-btn">Create Account</a>
+                    </div>
+                </div>
+                <div class="icons-divider"></div>
+                <a href="#" id="wishlistBtn" class="icon-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="icon-badge" id="wishlistCount" style="display:none;">0</span>
+                </a>
+                <div class="cart-icon icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="icon-badge" id="cartCount">0</span>
+                </div>
+                <button class="hamburger-btn" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <nav class="menu desktop-menu">
+            <a href="./index.html">Home</a>
+            <div class="mega-wrap">
+                <a href="./categories/Ceramic_ClayArts/all.html" class="mega-trigger">Categories</a>
+                <div class="mega-dropdown">
+                    <div class="mega-inner">
+                        <div class="mega-col">
+                            <div class="mega-col-title">TEXTILES & FIBER ARTS</div>
+                            <a href="./categories/Ceramic_ClayArts/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/Ceramic_ClayArts/product1.html" class="mega-link">Handmade Crochet Cardign</a>
+                            <a href="./categories/Ceramic_ClayArts/product2.html" class="mega-link">Handmade Crochet Heart Tote Bag</a>
+                            <a href="./categories/Ceramic_ClayArts/product3.html" class="mega-link">Handmade Crochet Floarl Scarf</a>
+                            <a href="./categories/Ceramic_ClayArts/product4.html" class="mega-link">Classic Cable Knit Sweater</a>
+                            <a href="./categories/Ceramic_ClayArts/product5.html" class="mega-link">V-Neck Cable Knit Sweater</a>
+                        </div>
+                        <div class="mega-col">
+                            <div class="mega-col-title">CONTEMPORARY DECORATIVE ARTS</div>
+                            <a href="./categories/CotemporaryDecorativeArts/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product6.html" class="mega-link">Wax Work Angel Sculpture</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product7.html" class="mega-link">Rose Bliss Bouquet Candle</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product8.html" class="mega-link">ELegant Scuplted Wax Candle</a>
+                            <a href="./categories/CotemporaryDecorativeArts/product9.html" class="mega-link">Divine Radha Krsihna Resin Frame</a>
+                        </div>
+                        <div class="mega-col">
+                            <div class="mega-col-title">DECORATIVE ARTWORKS</div>
+                            <a href="./categories/DecorativeArtworks/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/DecorativeArtworks/product10.html" class="mega-link">Madhubani Paintings</a>
+                            <a href="./categories/DecorativeArtworks/product11.html" class="mega-link">Warli Art</a>
+                        </div>
+                        <div class="mega-col">
+                            <div class="mega-col-title">CERAMIC & CLAY ARTS</div>
+                            <a href="./categories/Textiles_FiberArts/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/Textiles_FiberArts/product12.html" class="mega-link">Blue Ceramic Pottery</a>
+                            <a href="./categories/Textiles_FiberArts/product13.html" class="mega-link">Pottery Work</a>
+                        </div>
+                        <div class="mega-col">
+                            <div class="mega-col-title">WOOD & BAMBOO CRAFTMANSHIP</div>
+                            <a href="./categories/Wood_BambooCraftmanship/all.html" class="mega-link view-all">View All</a>
+                            <a href="./categories/Wood_BambooCraftmanship/product14.html" class="mega-link">Hand-Craved Wooden Decorative Sculpture</a>
+                            <a href="./categories/Wood_BambooCraftmanship/product15.html" class="mega-link">and-Craved Wooden Ganesha Sculpture</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="./artisans.html">Artisans</a>
+            <a href="./about.html">About</a>
+            <a href="./contact.html">Contact</a>
+            <a href="./seller.html">Become a Seller</a>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Bag</h3>
+            <span class="close-cart">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="total">Total: ₹<span id="cartTotal">0</span></div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- MOBILE DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <span class="drawer-logo">ARTeVO</span>
+            <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-section" id="drawerUserSection" style="display:none;">
+                <p class="drawer-section-label">My Account</p>
+                <div class="drawer-user-box">
+                    <div class="drawer-user-avatar" id="drawerUserInitials">?</div>
+                    <div>
+                        <div class="drawer-user-name" id="drawerUserName">My Profile</div>
+                        <div class="drawer-user-sub" id="drawerUserEmail"></div>
+                    </div>
+                </div>
+                <a href="/tryartevo/profile.html"><i class="fas fa-user"></i> My Profile</a>
+                <a href="/tryartevo/profile.html?panel=orders"><i class="fas fa-box"></i> My Orders</a>
+            </div>
+            <div class="drawer-section">
+                <p class="drawer-section-label">Shopping</p>
+                <a href="#" id="drawerCartBtn">
+                    <i class="fas fa-shopping-cart"></i> My Cart
+                    <span class="drawer-badge" id="drawerCartCount">0</span>
+                </a>
+                <a href="/tryartevo/profile.html?panel=wishlist">
+                    <i class="fas fa-heart"></i> My Wishlist
+                    <span class="drawer-badge" id="drawerWishlistCount">0</span>
+                </a>
+            </div>
+            <div class="drawer-section">
+                <p class="drawer-section-label">Navigation</p>
+                <a href="/tryartevo/index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="/tryartevo/categories/Ceramic_ClayArts/all.html"><i class="fas fa-th-large"></i> All Products</a>
+                <a href="/tryartevo/artisans.html"><i class="fas fa-users"></i> Artisan Stories</a>
+                <a href="/tryartevo/about.html"><i class="fas fa-info-circle"></i> About Us</a>
+                <a href="/tryartevo/contact.html"><i class="fas fa-map-marker-alt"></i> Contact</a>
+            </div>
+            <div class="drawer-section">
+                <p class="drawer-section-label">Business</p>
+                <a href="/tryartevo/sellerlogin.html"><i class="fas fa-store"></i> Sell on ARTeVO</a>
+            </div>
+            <div class="drawer-section" id="drawerAuthSection">
+                <p class="drawer-section-label">Get Started</p>
+                <a href="/tryartevo/signup.html" class="drawer-signup"><i class="fas fa-user-plus"></i> Sign Up</a>
+                <a href="/tryartevo/login.html" class="drawer-login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+            <div class="drawer-section" id="drawerLogoutSection" style="display:none;">
+                <button class="drawer-logout-btn" id="drawerLogoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Log Out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SUCCESS PAGE ===== -->
+    <div class="success-wrapper">
+
+        <div id="loadingState" class="loading-state">
+            <i class="fas fa-spinner fa-spin" style="font-size:32px;color:#8d6e63;"></i>
+            <p style="margin-top:16px;">Loading your order...</p>
+        </div>
+
+        <div id="successContent" style="display:none;">
+
+            <div class="checkmark-wrap">
+                <div class="checkmark-circle"><i class="fas fa-check"></i></div>
+                <h1 class="success-title">🎉 Order Placed Successfully!</h1>
+                <p class="success-sub">Thank you for shopping with ARTeVO</p>
+            </div>
+
+            <div class="order-number-box">
+                <div class="label">Your Order Number</div>
+                <div class="number" id="orderNumber">—</div>
+                <div class="email-note"><i class="fas fa-envelope"></i> Confirmation email has been sent to you</div>
+            </div>
+
+            <div class="delivery-notice">
+                <i class="fas fa-shipping-fast"></i>
+                <span>📦 Expected Delivery: 3-5 Business Days</span>
+            </div>
+
+            <div class="success-card">
+                <h3><i class="fas fa-shopping-bag" style="color:#8d6e63;margin-right:8px;"></i>Items Ordered</h3>
+                <div id="successItems"></div>
+            </div>
+
+            <div class="success-card">
+                <h3><i class="fas fa-receipt" style="color:#8d6e63;margin-right:8px;"></i>Price Breakdown</h3>
+                <div class="price-row"><span>Subtotal</span><span>₹<span id="sSubtotal">0</span></span></div>
+                <div class="price-row"><span>Shipping</span><span id="sShipping">—</span></div>
+                <div class="price-row"><span>GST (18%)</span><span>₹<span id="sTax">0</span></span></div>
+                <div class="price-row"><span>Total Paid</span><span>₹<span id="sTotal">0</span></span></div>
+            </div>
+
+            <div class="success-card">
+                <h3><i class="fas fa-map-marker-alt" style="color:#8d6e63;margin-right:8px;"></i>Delivery Address</h3>
+                <div class="address-block" id="successAddress"></div>
+            </div>
+
+            <div class="success-card">
+                <h3><i class="fas fa-credit-card" style="color:#8d6e63;margin-right:8px;"></i>Payment</h3>
+                <div class="payment-badge" id="paymentBadge"></div>
+            </div>
+
+            <!-- ✅ FIXED BUTTONS — no inline margin-right on icons -->
+            <div class="action-buttons">
+                <a href="./categories/Ceramic_ClayArts/all.html" class="btn-primary">
+                    <i class="fas fa-store"></i> Continue Shopping
+                </a>
+                <a href="./profile.html?panel=orders" class="btn-outline">
+                    <i class="fas fa-box"></i> View My Orders
+                </a>
+            </div>
+
+            <div class="support-text">
+                Need help? Contact us at
+                <a href="mailto:artevo.startup@gmail.com">artevo.startup@gmail.com</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>ARTeVO</h2>
+                <p>From Tradition to Transformation</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="./index.html">Home</a>
+                <a href="./about.html">About Us</a>
+                <a href="./categories/Ceramic_ClayArts/all.html">Shop</a>
+                <a href="./artisan.html">Artisans</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+            <div class="footer-links">
+                <h3>HELP</h3>
+                <a href="./payment.html">Payment</a>
+                <a href="./shipping.html">Shipping Policy</a>
+                <a href="./returnscancellation.html">Returns & Cancellation</a>
+                <a href="./privacypolicy.html">Privacy Policy</a>
+                <a href="./termscondiotions.html">Terms & Conditions</a>
+            </div>
+            <div class="footer-social">
+                <h3>Connect With Us</h3>
+                <a href="https://www.instagram.com/_artevo_25?igsh=MTljNDd3cjE0aDZ1aA==">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">YouTube</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-newsletter">
+            <h3>Subscribe to our Newsletter</h3>
+            <div class="newsletter-box">
+                <input type="email" placeholder="Enter Email Address" />
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>📧 artevo.startup@gmail.com</p>
+            <p>📍 Maharashtra, India</p>
+            <p class="copyright">© 2025 ARTeVO. All Rights Reserved. | Terms & Conditions | Privacy Policy | Return Policy</p>
+            <p>VM</p>
+        </div>
+    </footer>
+
+    <script src="/tryartevo/assets/js/cart.js"></script>
+    <script src="/tryartevo/assets/js/search.js"></script>
+    <script>
+        const BACKEND = "/tryartevo/backend/public/index.php";
+
+        document.addEventListener("DOMContentLoaded", async function () {
+            try {
+                const res = await fetch(BACKEND + "?route=me", { credentials: "include" });
+                const data = await res.json();
+                if (!data.success) { window.location.href = "/tryartevo/login.html"; return; }
+            } catch (e) {
+                window.location.href = "/tryartevo/login.html"; return;
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const orderId = params.get('order_id');
+
+            if (!orderId) { window.location.href = "/tryartevo/categories/Ceramic_ClayArts/all.html"; return; }
+
+            try {
+                const res = await fetch(BACKEND + `?route=order/success&order_id=${orderId}`, { credentials: "include" });
+                const data = await res.json();
+                if (!data.success) { window.location.href = "/tryartevo/categories/Ceramic_ClayArts/all.html"; return; }
+                renderSuccessPage(data.order, data.items);
+            } catch (err) {
+                console.error("Order success error:", err);
+            }
+        });
+
+        function renderSuccessPage(order, items) {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('successContent').style.display = 'block';
+            document.getElementById('orderNumber').textContent = order.order_number;
+
+            const itemsEl = document.getElementById('successItems');
+            itemsEl.innerHTML = items.map(item => `
+                <div class="order-item">
+                    <img src="${item.image_url || '/tryartevo/assets/img/pot.png'}" onerror="this.src='/tryartevo/assets/img/pot.png'">
+                    <div class="order-item-info">
+                        <div class="name">${item.name}</div>
+                        <div class="meta">${item.size ? 'Size: ' + item.size + ' | ' : ''}Qty: ${item.quantity}</div>
+                    </div>
+                    <div class="order-item-price">₹${parseFloat(item.price * item.quantity).toFixed(2)}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('sSubtotal').textContent = parseFloat(order.subtotal).toFixed(2);
+            document.getElementById('sTax').textContent     = parseFloat(order.tax).toFixed(2);
+            document.getElementById('sTotal').textContent   = parseFloat(order.total).toFixed(2);
+
+            const shippingEl = document.getElementById('sShipping');
+            if (parseFloat(order.shipping) === 0) {
+                shippingEl.innerHTML = '<span style="color:#4caf50;font-weight:600;">FREE</span>';
+            } else {
+                shippingEl.textContent = '₹' + parseFloat(order.shipping).toFixed(2);
+            }
+
+            document.getElementById('successAddress').innerHTML = `
+                <strong>${order.shipping_first_name} ${order.shipping_last_name}</strong><br>
+                ${order.shipping_address}<br>
+                ${order.shipping_city}, ${order.shipping_state} — ${order.shipping_pincode}<br>
+                📱 ${order.shipping_phone}
+            `;
+
+            const methodMap = { card: '💳 Credit / Debit Card', upi: '📱 UPI Payment', cod: '🏠 Cash on Delivery' };
+            const statusMap = { paid: '✅ Paid', pending: '⏳ Pay on Delivery' };
+            document.getElementById('paymentBadge').innerHTML = `
+                ${methodMap[order.payment_method] || order.payment_method}
+                <span style="margin-left:12px;font-size:12px;color:#888;">
+                    ${statusMap[order.payment_status] || order.payment_status}
+                </span>
+            `;
+        }
+    </script>
+</body>
+</html>
